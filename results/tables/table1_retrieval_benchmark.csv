@@ -1,0 +1,17 @@
+Dataset,System,Recall@1,Recall@3,MRR,Median Latency (ms),P95 Latency (ms)
+ACADEMIC,BM25 (Client),80.2%,87.2%,0.831,0.34,1.09
+ACADEMIC,Dense Vector (BGE-small),82.6%,88.4%,0.851,18.09,35.06
+ACADEMIC,Dense Vector (MiniLM),75.6%,88.4%,0.812,8.73,16.54
+ACADEMIC,TF-IDF (Ablation),61.6%,81.4%,0.703,0.27,0.45
+BUSINESS_FAQ,BM25 (Client),57.1%,79.4%,0.677,0.35,1.14
+BUSINESS_FAQ,Dense Vector (BGE-small),68.3%,82.5%,0.746,17.35,34.62
+BUSINESS_FAQ,Dense Vector (MiniLM),71.4%,88.9%,0.786,7.88,14.27
+BUSINESS_FAQ,TF-IDF (Ablation),38.1%,57.1%,0.466,0.20,0.42
+HTMX,BM25 (Client),80.9%,91.0%,0.858,0.47,2.02
+HTMX,Dense Vector (BGE-small),64.0%,84.3%,0.730,24.66,43.65
+HTMX,Dense Vector (MiniLM),61.8%,87.6%,0.728,9.04,13.58
+HTMX,TF-IDF (Ablation),50.6%,71.9%,0.601,0.28,0.57
+SERVICE_FAQ,BM25 (Client),37.2%,43.6%,0.401,0.15,0.59
+SERVICE_FAQ,Dense Vector (BGE-small),42.6%,52.1%,0.470,12.06,19.22
+SERVICE_FAQ,Dense Vector (MiniLM),37.2%,47.9%,0.417,5.31,9.68
+SERVICE_FAQ,TF-IDF (Ablation),33.0%,40.4%,0.367,0.09,0.24

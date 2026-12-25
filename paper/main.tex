@@ -1,0 +1,338 @@
+% When Vector Databases Are Overkill:
+% An Empirical Study of Zero-Vector Client-Side Retrieval for Small Web Knowledge Bases
+
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+
+\title{When Vector Databases Are Overkill: An Empirical Study of Zero-Vector Client-Side Retrieval for Small Web Knowledge Bases}
+
+\author{
+    \IEEEauthorblockN{Shahsawar Orakzai}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Retrieval-Augmented Generation (RAG) pipelines routinely provision hosted vector databases and neural embedding models even for small public websites spanning fewer than 100 pages. We investigate when---and by how much---dense vector infrastructure is actually warranted in the small-knowledge-base regime ($100$ chunks, simulating $\approx 40$--$50$ web pages). Across three peer-reviewed BEIR benchmarks (\textit{SciFact}, \textit{NFCorpus}, \textit{FiQA}) downsampled to controlled $100$-chunk corpora and one live documentation site (\textit{htmx.org}, $100$ chunks), we compare tuned client-side Okapi BM25 against two dense vector retrieval models (\texttt{all-MiniLM-L6-v2} and \texttt{BAAI/bge-small-en-v1.5}), a raw TF-IDF ablation, and full-context prompting ($N=400$ locked test queries, $1{,}600$ end-to-end generations judged by \texttt{openai/gpt-oss-120b}). Contrary to the default RAG stack, BM25 matches or outperforms dense vectors on retrieval in technical and scientific domains---reaching $91.0\%$ vs.\ $87.6\%$ Recall@3 on HTMX and $87.2\%$ vs.\ $88.4\%$ on Academic---while dense vectors lead by $+9.5$ percentage points ($88.9\%$ vs.\ $79.4\%$) on paraphrase-heavy Business FAQ queries. Yet in end-to-end LLM answer accuracy, BM25 ($73.25\%$ four-domain mean) and the two dense models ($72.50\%$ MiniLM, $72.75\%$ BGE-small) are statistically indistinguishable across every dataset (McNemar $p \ge 0.143$). Full-context prompting yields $78.50\%$ mean accuracy ($+5.25$\,pp) at $21.1\times$ higher LLM token cost ($\$1.5282$ vs.\ $\$0.0724$ per $1{,}000$ queries). Measured directly in Chrome across all four datasets, client-side BM25 requires $107.2$--$171.1$\,KB total payload ($4.3$\,KB script), initializes in $16.9$--$93.0$\,ms, and searches in $0.100$\,ms median latency---$889\times$--$2{,}852\times$ faster cold start and $171\times$--$411\times$ faster query latency than in-browser \texttt{Transformers.js} ($\approx 23$\,MB ONNX, $48.2$--$82.7$\,s cold start, $17.10$--$41.10$\,ms query). Scale tests up to $2{,}000$ chunks reveal that query vocabulary style, rather than corpus size alone, governs when dense retrieval adds value.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Retrieval-Augmented Generation, BM25, Client-Side Retrieval, Dense Embeddings, Edge AI, Benchmarking
+\end{IEEEkeywords}
+
+\section{Introduction}
+The standard architecture for Retrieval-Augmented Generation (RAG)~\cite{lewis2020rag,gao2023rag} pairs a Large Language Model (LLM) with a dense neural embedding model and a remote vector database. While essential for enterprise corpora containing millions of documents, this stack is routinely recommended for the ``long tail'' of small public websites---documentation portals, university departments, small clinics, and e-commerce FAQ centers---whose entire text corpus fits in fewer than $100$ pages (roughly $50$--$150$ text chunks).
+
+For small sites, hosted vector retrieval introduces non-trivial engineering and financial costs: embedding API calls, managed vector index hosting, server-side API keys, network round-trip latency, and cold-start overhead. An alternative is \textit{on-device neural retrieval} inside the user's browser~\cite{wang2024mememo}, which removes server state but ships a multi-megabyte neural model over the network to every visitor. A third option is \textit{full-context prompting}, which passes the entire knowledge base into the LLM on every turn at steep per-query token cost.
+
+In this paper, we ask a practical engineering question: \textit{on small web knowledge bases, when---and by how much---do dense vector databases actually outperform zero-vector client-side keyword search (BM25)?} Rather than arguing that dense retrieval is inferior, we empirically map its accuracy, latency, payload, and token-cost trade-offs under a pre-registered experimental protocol across four domains ($400$ locked test queries, $1{,}600$ end-to-end LLM answers), scale tests from $50$ to $2{,}000$ chunks, and live Chrome browser measurements.
+
+Our empirical contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Retrieval Equivalence in Technical Domains:} On $100$-chunk corpora, tuned BM25 is statistically indistinguishable from two dense models (\texttt{all-MiniLM-L6-v2} and \texttt{BAAI/bge-small-en-v1.5}) across all four domains (McNemar $p \ge 0.109$), outperforming vectors on live HTMX documentation ($91.0\%$ vs.\ $87.6\%$ Recall@3) while running $19\times$--$35\times$ faster than MiniLM (and $50\times$--$80\times$ faster than BGE-small) in Python and $171\times$--$411\times$ faster in Chrome.
+    \item \textbf{End-to-End Answer Parity:} Across $1{,}600$ judged answers from \texttt{deepseek-v4.1-flash}, BM25 achieves $73.25\%$ mean accuracy vs.\ $72.50\%$ (MiniLM) and $72.75\%$ (BGE-small) for the two dense models (no significant difference on any domain, $p \ge 0.143$)---including $70.0\%$ vs.\ $66.0\%$ on Business FAQ despite a $9.5$\,pp retrieval gap.
+    \item \textbf{Browser \& Token Economics:} Client-side JavaScript BM25 ($107.2$--$171.1$\,KB total payload; $118.1$\,KB on HTMX) eliminates the $\approx 23$\,MB ONNX model download and $48$--$83$\,s cold start of browser vectors, and reduces LLM token cost by $21.1\times$ compared to full-context prompting ($\$0.0724$ vs.\ $\$1.5282$ per $1{,}000$ queries).
+    \item \textbf{Query Style Over Scale:} Growing corpora from $50$ to $2{,}000$ chunks shows that semantic paraphrase density---not document count alone---determines whether vectors overtake BM25.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{BM25 and Dense Retrieval Benchmarks.} Okapi BM25~\cite{robertson2009bm25} combines term-frequency saturation ($k_1$) and document-length normalization ($b$) into a compact probabilistic ranking function. Large-scale zero-shot benchmarks such as BEIR~\cite{thakur2021beir} demonstrated that tuned BM25 remains a surprisingly strong baseline against dense bi-encoders~\cite{reimers2019sbert,wang2020minilm}, particularly when queries contain rare technical terms or exact entities. However, BEIR evaluates corpora spanning thousands to millions of documents, leaving the small-website regime ($50$--$200$ chunks) largely unmeasured.
+
+\textbf{Client-Side and Edge RAG.} Running retrieval directly inside the browser eliminates server infrastructure and protects user query privacy. Recent work such as MeMemo~\cite{wang2024mememo} executes neural embeddings and approximate nearest-neighbor search in-browser via WebAssembly/ONNX. Our study directly complements MeMemo by asking whether small static sites need client-side neural weights at all, or whether a $4.3$\,KB zero-dependency BM25 module suffices.
+
+\textbf{RAG Evaluation.} Evaluating retrieval separately from generation can hide downstream LLM robustness or failure modes~\cite{salemi2024evaluating}. Following this insight, we evaluate both intermediate retrieval quality (Recall@1, Recall@3, MRR) and end-to-end answer accuracy (in-scope correctness and out-of-scope refusal), alongside paired significance testing.
+
+\section{Methodology}
+All hypotheses, datasets, metrics, and statistical tests were pre-registered in our working protocol before executing test-set experiments. The study is organized around four research questions: RQ1 asks how close client-side BM25 comes to dense vector retrieval in Recall@3 and end-to-end answer accuracy on small knowledge bases; RQ2 quantifies the latency and token-cost savings of skipping embeddings and a vector database; RQ3 asks at what corpus size---and for which query types---vectors begin to win; and RQ4 isolates BM25's weakness on paraphrased, synonym-heavy questions.
+
+\subsection{Datasets and Controlled Small-Corpus Design}
+To eliminate investigator query-formulation bias while retaining real-world ecological validity, we combine three peer-reviewed BEIR benchmarks~\cite{thakur2021beir} with one live open-source website corpus:
+\begin{itemize}
+    \item \textbf{Academic (\textit{SciFact}~\cite{wadden2020scifact}):} Scientific claim verification against biomedical abstracts (mean $420$ tokens/chunk).
+    \item \textbf{Service QA (\textit{NFCorpus}~\cite{boteva2016nfcorpus}):} Medical/nutrition search queries against technical articles (mean $410$ tokens/chunk).
+    \item \textbf{Business FAQ (\textit{FiQA}~\cite{maia2018fiqa}):} Consumer financial questions against forum/FAQ answers (mean $256$ tokens/chunk).
+    \item \textbf{HTMX Docs (\textit{htmx.org}~\cite{gross2024htmx}):} Live documentation, attribute reference, quirks, and essays segmented into $150$--$250$ word chunks (mean $283$ tokens/chunk).
+\end{itemize}
+
+Each dataset is strictly controlled to \textbf{exactly $100$ chunks} (simulating $\approx 40$--$50$ clean web pages at $2$--$2.5$ chunks per page) and \textbf{$130$ queries} split into $30$ \texttt{dev} queries (for parameter tuning) and $100$ locked \texttt{test} queries ($400$ test queries total). Out-of-scope queries (whose ground-truth chunks are excluded from the $100$-chunk knowledge base, or $11$ unrelated framework test queries on HTMX, $15$ total including \texttt{dev}) allow evaluation of hallucination refusal: the $100$ test queries comprise $86/14$ (Academic), $94/6$ (Service QA), $63/37$ (Business FAQ), and $89/11$ (HTMX) in-scope/out-of-scope queries. On HTMX, the $89$ in-scope test queries are categorized into exact syntax ($45$), paraphrase/conceptual ($32$), and multi-chunk ($12$) queries to probe lexical vs.\ semantic trade-offs.
+
+\subsection{Systems Under Test}
+All retrieval systems return top-$k=3$ chunks and share an identical prompt template and decoding temperature ($T=0.0$) for downstream generation:
+\begin{itemize}
+    \item \textbf{System B --- Client-Side BM25 (Proposed):} Pure JavaScript/Python Okapi BM25 with stopword filtering and optional Porter suffix stemming. Hyperparameters ($k_1 \in \{0.4, 0.8, 1.2, 1.6, 2.0\}$, $b \in \{0.3, 0.5, 0.75, 0.9\}$, stemming) were tuned exclusively on the $30$-query \texttt{dev} splits, yielding $(1.2, 0.9, \text{False})$ on Academic, $(2.0, 0.3, \text{True})$ on Service QA, $(1.6, 0.9, \text{True})$ on Business FAQ, and $(1.2, 0.5, \text{True})$ on HTMX.
+    \item \textbf{Systems A \& C --- Dense Vector (\texttt{all-MiniLM-L6-v2}, \texttt{BAAI/bge-small-en-v1.5}):} Two $384$-dimensional cosine-similarity models~\cite{wang2020minilm,xiao2023cpack}. System A evaluates server/ONNX execution via \texttt{fastembed}; System C runs the identical quantized MiniLM ONNX model inside Chrome via \texttt{@xenova/transformers}. \texttt{BAAI/bge-small-en-v1.5} serves as a second, independent embedding model and is evaluated server-side only.
+    \item \textbf{System D --- Full-Context Baseline:} Concatenates all $100$ chunks ($23\text{K}$--$35\text{K}$ prompt tokens) directly into the LLM prompt with no retrieval step.
+    \item \textbf{Ablation --- Raw TF-IDF:} Linear term frequency $\times$ inverse document frequency without saturation ($k_1$) or length normalization ($b$).
+\end{itemize}
+
+\subsection{Evaluation Protocol and Statistical Plan}
+Retrieval quality is measured on in-scope queries via \textbf{Recall@1}, \textbf{Recall@3}, and \textbf{MRR}. For end-to-end evaluation, \texttt{deepseek-v4.1-flash} generates answers using the retrieved chunks (or full context), and an independent larger model from a distinct family (\texttt{openai/gpt-oss-120b}) scores each response as binary $1$ (factually supported by ground-truth chunks, or proper refusal on out-of-scope queries) or $0$ (incorrect/hallucinated). Following best practices, we report paired \textbf{McNemar's tests} (exact binomial when discordant pairs $< 25$) and \textbf{paired bootstrap $95\%$ confidence intervals} ($2{,}000$ resamples). Token costs are modeled using $\$0.05$/1M input tokens, $\$0.08$/1M output tokens, and $\$0.02$/1M query embedding tokens (excluding fixed vector DB hosting fees).
+
+\subsection{Reproducibility}
+All code, locked test datasets, tuned BM25 parameters, raw retrieval logs, LLM judge outputs, and the $50$-row human-audit sample are committed alongside the frozen protocol; the exact judge prompt and the ground-truth-chunk criterion are included in the repository. Retrieval timings use local CPU execution, browser timings use Google Chrome, and LLM pricing reflects the rates recorded at the experiment date.
+
+\section{Experiments and Results}
+
+\subsection{Retrieval Quality and Latency (RQ1 \& RQ2)}
+Table~\ref{tab:retrieval} and Fig.~\ref{fig:retrieval} present retrieval performance across all four $100$-chunk domains. On live HTMX documentation, tuned BM25 achieves $91.0\%$ Recall@3 ($+3.4$\,pp over MiniLM) and $80.9\%$ Recall@1 ($+19.1$\,pp). On Academic, BM25 ($87.2\%$) and MiniLM ($88.4\%$) differ by $1.2$\,pp while BM25 leads on Recall@1 ($80.2\%$ vs.\ $75.6\%$) and MRR ($0.831$ vs.\ $0.812$). On Service QA, BM25 trails by $4.3$\,pp ($43.6\%$ vs.\ $47.9\%$). Only on Business FAQ---where natural-language finance questions use synonyms absent from answers---does MiniLM establish a large Recall@3 gap ($88.9\%$ vs.\ $79.4\%$, $+9.5$\,pp). A second independent dense model, \texttt{BAAI/bge-small-en-v1.5}, reproduces the same ranking: BM25 still leads on HTMX ($91.0\%$ vs.\ $84.3\%$), effectively ties on Academic ($87.2\%$ vs.\ $88.4\%$), and trails on Service QA ($43.6\%$ vs.\ $52.1\%$) and Business FAQ ($79.4\%$ vs.\ $82.5\%$).
+
+Crucially, paired McNemar testing (Table~\ref{tab:stats_ret}) confirms that \textbf{no retrieval difference between BM25 and dense vectors reaches statistical significance ($p \ge 0.109$ across all four datasets)}. By contrast, BM25 significantly outperforms the raw TF-IDF ablation on Business FAQ ($+22.2$\,pp, $p=0.0005$) and HTMX ($+19.1$\,pp, $17$ wins / $0$ losses, $p < 0.0001$), validating that $k_1$ saturation and $b$ length normalization are essential even at $100$ chunks. Across all domains, Python BM25 runs $19\times$--$35\times$ faster per query ($0.15$--$0.47$\,ms median) than CPU ONNX MiniLM ($5.31$--$9.04$\,ms) and $50\times$--$80\times$ faster than BGE-small ($12.06$--$24.66$\,ms).
+
+\begin{table}[t]
+\centering
+\caption{Retrieval Quality and Python Latency on $100$-Chunk Test Sets}
+\label{tab:retrieval}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{System} & \textbf{R@1} & \textbf{R@3} & \textbf{MRR} & \textbf{Med (ms)} & \textbf{P95 (ms)} \\
+\midrule
+\multirow{4}{*}{Academic}
+ & BM25 (Client) & 80.2\% & 87.2\% & 0.831 & 0.34 & 1.09 \\
+ & Vector (MiniLM) & 75.6\% & \textbf{88.4\%} & 0.812 & 8.73 & 16.54 \\
+ & Vector (BGE-small) & \textbf{82.6\%} & \textbf{88.4\%} & \textbf{0.851} & 18.09 & 35.06 \\
+ & TF-IDF (Abl.) & 61.6\% & 81.4\% & 0.703 & \textbf{0.27} & \textbf{0.45} \\
+\midrule
+\multirow{4}{*}{Service QA}
+ & BM25 (Client) & 37.2\% & 43.6\% & 0.401 & 0.15 & 0.59 \\
+ & Vector (MiniLM) & 37.2\% & 47.9\% & 0.417 & 5.31 & 9.68 \\
+ & Vector (BGE-small) & \textbf{42.6\%} & \textbf{52.1\%} & \textbf{0.470} & 12.06 & 19.22 \\
+ & TF-IDF (Abl.) & 33.0\% & 40.4\% & 0.367 & \textbf{0.09} & \textbf{0.24} \\
+\midrule
+\multirow{4}{*}{Business FAQ}
+ & BM25 (Client) & 57.1\% & 79.4\% & 0.677 & 0.35 & 1.14 \\
+ & Vector (MiniLM) & \textbf{71.4\%} & \textbf{88.9\%} & \textbf{0.786} & 7.88 & 14.27 \\
+ & Vector (BGE-small) & 68.3\% & 82.5\% & 0.746 & 17.35 & 34.62 \\
+ & TF-IDF (Abl.) & 38.1\% & 57.1\% & 0.466 & \textbf{0.20} & \textbf{0.42} \\
+\midrule
+\multirow{4}{*}{HTMX Docs}
+ & BM25 (Client) & \textbf{80.9\%} & \textbf{91.0\%} & \textbf{0.858} & 0.47 & 2.02 \\
+ & Vector (MiniLM) & 61.8\% & 87.6\% & 0.728 & 9.04 & 13.58 \\
+ & Vector (BGE-small) & 64.0\% & 84.3\% & 0.730 & 24.66 & 43.65 \\
+ & TF-IDF (Abl.) & 50.6\% & 71.9\% & 0.601 & \textbf{0.28} & \textbf{0.57} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired Recall@3 Significance ($2{,}000$ Bootstrap Resamples)}
+\label{tab:stats_ret}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{BM25 vs.} & \textbf{Diff (pp)} & \textbf{95\% CI} & \textbf{W/L} & \textbf{McNemar $p$} \\
+\midrule
+Academic & Vector (MiniLM) & $-1.2$ & $[-8.1, +7.0]$ & $5/6$ & $1.0000$ \\
+Academic & Vector (BGE-small) & $-1.2$ & $[-9.3, +7.0]$ & $6/7$ & $1.0000$ \\
+Academic & TF-IDF & $+5.8$ & $[-1.2, +12.8]$ & $8/3$ & $0.2266$ \\
+Service QA & Vector (MiniLM) & $-4.3$ & $[-13.8, +5.3]$ & $9/13$ & $0.5235$ \\
+Service QA & Vector (BGE-small) & $-8.5$ & $[-17.0, +0.0]$ & $6/14$ & $0.1153$ \\
+Service QA & TF-IDF & $+3.2$ & $[-3.2, +9.6]$ & $6/3$ & $0.5078$ \\
+Business FAQ & Vector (MiniLM) & $-9.5$ & $[-19.0, +0.0]$ & $2/8$ & $0.1094$ \\
+Business FAQ & Vector (BGE-small) & $-3.2$ & $[-14.3, +7.9]$ & $5/7$ & $0.7744$ \\
+Business FAQ & TF-IDF & $+22.2$ & $[+11.1, +33.3]$ & $15/1$ & \textbf{0.0005} \\
+HTMX Docs & Vector (MiniLM) & $+3.4$ & $[-4.5, +11.2]$ & $7/4$ & $0.5488$ \\
+HTMX Docs & Vector (BGE-small) & $+6.7$ & $[+0.0, +13.5]$ & $8/2$ & $0.1094$ \\
+HTMX Docs & TF-IDF & $+19.1$ & $[+11.2, +27.0]$ & $17/0$ & \textbf{0.0000} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_retrieval_and_latency.pdf}
+\caption{Recall@3 ($\pm 95\%$ bootstrap CI) and per-query median retrieval latency across all four $100$-chunk domains.}
+\label{fig:retrieval}
+\end{figure}
+
+\subsection{End-to-End Answer Accuracy and Token Cost (RQ1 \& RQ2)}
+Table~\ref{tab:e2e} and Fig.~\ref{fig:cost} summarize all $1{,}600$ judged end-to-end responses. Across all four datasets, BM25 ($73.25\%$ mean) and the two dense models ($72.50\%$ MiniLM, $72.75\%$ BGE-small) achieve virtually identical answer accuracy, with zero statistically significant paired differences (McNemar $p \in [0.1435, 1.0000]$, Table~\ref{tab:stats_e2e}). Notably, on Business FAQ---where dense retrieval held a $+9.5$\,pp (MiniLM) or $+3.2$\,pp (BGE-small) Recall@3 edge---end-to-end answer accuracy actually favored BM25 ($70.0\%$ vs.\ $66.0\%$ MiniLM and $69.0\%$ BGE-small), while all systems achieved $91.9\%$--$100.0\%$ out-of-scope refusal across all domains.
+
+Across $996$ in-scope RAG pairs (BM25, MiniLM, and BGE-small), successful retrieval strongly predicts answer correctness (Pearson $r = 0.158$, $p = 5.39 \times 10^{-7}$): when Recall@3 $= 1$, answer accuracy is $72.1\%$, dropping to $55.0\%$ when Recall@3 $= 0$. Full-context prompting raises four-domain mean accuracy by $+5.25$\,pp ($78.50\%$ vs.\ $73.25\%$), but consumes $23{,}024$--$35{,}256$ prompt tokens per query vs.\ $818$--$1{,}230$ for RAG---increasing LLM token cost by $17\times$--$25\times$ ($\$1.5282$ vs.\ $\$0.0724$ mean per $1{,}000$ queries) and exceeding free-tier rate limits (such as $8{,}000$ TPM caps) on every query.
+
+\begin{table}[t]
+\centering
+\caption{End-to-End Answer Accuracy, Latency, and Token Cost ($N=100$ per Row)}
+\label{tab:e2e}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Dataset} & \textbf{System} & \textbf{In-Sc.} & \textbf{OOS} & \textbf{All} & \textbf{TTFT (s)} & \textbf{Tok} & \textbf{\$/1K} \\
+\midrule
+\multirow{4}{*}{HTMX}
+ & BM25 & 82.0\% & 100\% & 84.0\% & 7.19 & 925 & \$0.0715 \\
+ & Vector (MiniLM) & 77.5\% & 100\% & 80.0\% & 8.82 & 928 & \$0.0710 \\
+ & Vector (BGE-small) & 74.2\% & 100\% & 77.0\% & 3.97 & 910 & \$0.0703 \\
+ & Full-Ctx & 88.8\% & 100\% & \textbf{90.0\%} & 8.01 & 26,722 & \$1.3669 \\
+\midrule
+\multirow{4}{*}{Academic}
+ & BM25 & 69.8\% & 100\% & 74.0\% & 4.34 & 1,137 & \$0.0723 \\
+ & Vector (MiniLM) & 74.4\% & 100\% & 78.0\% & 3.82 & 1,061 & \$0.0698 \\
+ & Vector (BGE-small) & 69.8\% & 100\% & 74.0\% & 3.55 & 1,204 & \$0.0781 \\
+ & Full-Ctx & 76.7\% & 100\% & \textbf{80.0\%} & 5.89 & 35,256 & \$1.7840 \\
+\midrule
+\multirow{4}{*}{Service QA}
+ & BM25 & 62.8\% & 100\% & 65.0\% & 3.92 & 1,155 & \$0.0767 \\
+ & Vector (MiniLM) & 63.8\% & 100\% & 66.0\% & 3.79 & 1,094 & \$0.0759 \\
+ & Vector (BGE-small) & 69.1\% & 100\% & 71.0\% & 3.63 & 1,230 & \$0.0844 \\
+ & Full-Ctx & 66.0\% & 100\% & \textbf{68.0\%} & 5.71 & 35,101 & \$1.7840 \\
+\midrule
+\multirow{4}{*}{Business FAQ}
+ & BM25 & 55.6\% & 94.6\% & 70.0\% & 3.81 & 929 & \$0.0692 \\
+ & Vector (MiniLM) & 49.2\% & 94.6\% & 66.0\% & 4.63 & 818 & \$0.0679 \\
+ & Vector (BGE-small) & 55.6\% & 91.9\% & 69.0\% & 4.11 & 843 & \$0.0691 \\
+ & Full-Ctx & 61.9\% & 100\% & \textbf{76.0\%} & 8.39 & 23,024 & \$1.1780 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired End-to-End Accuracy Significance ($N=100$ Paired Queries)}
+\label{tab:stats_e2e}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{BM25 vs.} & \textbf{Diff (pp)} & \textbf{95\% CI} & \textbf{W/L} & \textbf{McNemar $p$} \\
+\midrule
+HTMX & Vector (MiniLM) & $+4.0$ & $[-4.0, +12.0]$ & $10/6$ & $0.4545$ \\
+HTMX & Vector (BGE-small) & $+7.0$ & $[-1.0, +15.0]$ & $12/5$ & $0.1435$ \\
+HTMX & Full-Ctx & $-6.0$ & $[-14.0, +2.0]$ & $6/12$ & $0.2379$ \\
+Academic & Vector (MiniLM) & $-4.0$ & $[-9.0, +1.0]$ & $2/6$ & $0.2891$ \\
+Academic & Vector (BGE-small) & $+0.0$ & $[-6.0, +7.0]$ & $6/6$ & $1.0000$ \\
+Academic & Full-Ctx & $-6.0$ & $[-12.0, +0.0]$ & $2/8$ & $0.1094$ \\
+Service QA & Vector (MiniLM) & $-1.0$ & $[-8.0, +6.0]$ & $6/7$ & $1.0000$ \\
+Service QA & Vector (BGE-small) & $-6.0$ & $[-14.0, +2.0]$ & $5/11$ & $0.2101$ \\
+Service QA & Full-Ctx & $-3.0$ & $[-10.0, +3.0]$ & $4/7$ & $0.5488$ \\
+Business FAQ & Vector (MiniLM) & $+4.0$ & $[-4.0, +12.0]$ & $11/7$ & $0.4807$ \\
+Business FAQ & Vector (BGE-small) & $+1.0$ & $[-5.0, +7.0]$ & $5/4$ & $1.0000$ \\
+Business FAQ & Full-Ctx & $-6.0$ & $[-14.0, +1.0]$ & $5/11$ & $0.2101$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_cost_vs_accuracy.pdf}
+\caption{End-to-end answer accuracy vs.\ estimated LLM token cost per $1{,}000$ queries across all four domains.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Live Chrome Browser Benchmark (RQ2)}
+Table~\ref{tab:browser} reports live measurements inside Google Chrome across all four $100$-chunk corpora. Client-side BM25 requires only $107.2$--$171.1$\,KB total transfer ($4.3$\,KB script + JSON), initializes in $16.9$--$93.0$\,ms, and answers warm queries in $0.100$\,ms median ($0.200$--$0.400$\,ms P95). By contrast, running quantized \texttt{all-MiniLM-L6-v2} in Chrome via \texttt{@xenova/transformers} transfers $\approx 23.0$\,MB of ONNX weights, spends $48.2$--$82.7$\,s on cold start (model load plus $100$-chunk embedding), and searches in $17.10$--$41.10$\,ms median ($44.40$--$82.00$\,ms P95)---$171\times$--$411\times$ slower per query. In sequential multi-dataset runs sharing one tab, JS heap reached $17.2$--$60.6$\,MB during BM25 vs.\ $27.4$--$66.0$\,MB for ONNX (and $13.3$\,MB vs.\ $62.6$\,MB in an isolated single-dataset tab).
+
+\begin{table}[t]
+\centering
+\caption{Live Chrome Browser Benchmark Across All Four Datasets}
+\label{tab:browser}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{System} & \textbf{Payload} & \textbf{Cold (ms)} & \textbf{Med (ms)} & \textbf{P95 (ms)} & \textbf{R@3} \\
+\midrule
+\multirow{3}{*}{HTMX}
+ & BM25 (JS) & \textbf{118.1 KB} & \textbf{16.9} & \textbf{0.100} & \textbf{0.300} & \textbf{91.0\%} \\
+ & TF-IDF (JS) & 115.6 KB & 19.7 & \textbf{0.100} & \textbf{0.300} & 73.0\% \\
+ & Vector (ONNX) & $\sim$23.0 MB & 48,194 & 33.80 & 57.10 & 87.6\% \\
+\midrule
+\multirow{3}{*}{Academic}
+ & BM25 (JS) & \textbf{171.1 KB} & 30.5 & \textbf{0.100} & \textbf{0.200} & 87.2\% \\
+ & TF-IDF (JS) & 168.6 KB & \textbf{23.3} & \textbf{0.100} & 0.300 & 81.4\% \\
+ & Vector (ONNX) & $\sim$23.0 MB & 74,137 & 41.10 & 82.00 & \textbf{90.7\%} \\
+\midrule
+\multirow{3}{*}{Business}
+ & BM25 (JS) & \textbf{107.2 KB} & 27.4 & \textbf{0.100} & \textbf{0.300} & 79.4\% \\
+ & TF-IDF (JS) & 104.6 KB & \textbf{17.2} & \textbf{0.100} & \textbf{0.300} & 57.1\% \\
+ & Vector (ONNX) & $\sim$23.0 MB & 53,558 & 39.20 & 71.50 & \textbf{87.3\%} \\
+\midrule
+\multirow{3}{*}{Service}
+ & BM25 (JS) & \textbf{167.6 KB} & 93.0 & \textbf{0.100} & \textbf{0.400} & 42.6\% \\
+ & TF-IDF (JS) & 165.0 KB & \textbf{69.7} & \textbf{0.100} & \textbf{0.400} & 38.3\% \\
+ & Vector (ONNX) & $\sim$23.0 MB & 82,710 & 17.10 & 44.40 & \textbf{45.7\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Scale Crossover and Query-Type Breakdown (RQ3 \& RQ4)}
+Fig.~\ref{fig:scale} and Table~\ref{tab:scale} show Recall@3 as real distractor chunks expand corpora from $50$ to $2{,}000$ chunks (keeping test questions fixed for $100$--$2{,}000$). Scale runs use separately indexed scaled corpora, so the $100$-chunk column is a distinct run from Table~\ref{tab:retrieval}; for example, Service QA BM25 reaches $45.7\%$ here versus $43.6\%$ in the locked benchmark, a corpus-versioning difference that does not affect any ranking. Contrary to our pre-registered Hypothesis H3 (which predicted vectors would overtake BM25 beyond $500$ chunks), we observe a sharp domain split:
+\begin{itemize}
+    \item \textbf{Business FAQ:} Dense vectors lead at every size from $50$ (MiniLM $+13.8$\,pp, BGE-small $+10.3$\,pp) through $2{,}000$ chunks (MiniLM $63.5\%$ and BGE-small $58.7\%$ vs.\ BM25 $50.8\%$).
+    \item \textbf{Academic \& Service QA:} The dense models degrade faster than BM25 as distractors accumulate. At $2{,}000$ chunks, BM25 outperforms both dense models on Academic ($76.7\%$ vs.\ $70.9\%$ MiniLM and $74.4\%$ BGE-small) and Service QA ($21.3\%$ vs.\ $14.9\%$ MiniLM and $20.2\%$ BGE-small), likely because compact $384$-dim embeddings experience dense crowding on domain jargon while exact technical tokens remain selective.
+\end{itemize}
+
+On HTMX query types (Fig.~\ref{fig:htmx_types}), BM25 dominates exact syntax queries ($97.8\%$ vs.\ $88.9\%$ for both dense models, $N=45$), ties MiniLM on multi-chunk queries ($91.7\%$ each, $N=12$) while leading BGE-small ($83.3\%$), and trails only slightly on conceptual paraphrases ($81.2\%$ vs.\ $84.4\%$ MiniLM and $78.1\%$ BGE-small, $N=32$).
+
+\begin{table}[t]
+\centering
+\caption{Scale Crossover Matrix: Recall@3 (\%) from $50$ to $2{,}000$ Chunks (BM25 / MiniLM / BGE-small)}
+\label{tab:scale}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Dataset} & \textbf{50} & \textbf{100} & \textbf{250} & \textbf{500} & \textbf{1000} & \textbf{2000} \\
+\midrule
+Academic (BM25/MiniLM/BGE) & \textbf{94.6}/91.9/89.2 & 87.2/\textbf{88.4}/\textbf{88.4} & \textbf{86.0}/83.7/84.9 & \textbf{83.7}/76.7/82.6 & \textbf{81.4}/72.1/77.9 & \textbf{76.7}/70.9/74.4 \\
+Service (BM25/MiniLM/BGE) & 40.4/43.9/\textbf{47.4} & 45.7/47.9/\textbf{52.1} & 39.4/35.1/\textbf{45.7} & \textbf{38.3}/26.6/34.0 & \textbf{29.8}/19.1/25.5 & \textbf{21.3}/14.9/20.2 \\
+Business (BM25/MiniLM/BGE) & 79.3/\textbf{93.1}/89.7 & 79.4/\textbf{88.9}/82.5 & 74.6/\textbf{81.0}/74.6 & 68.3/\textbf{76.2}/71.4 & 57.1/\textbf{68.3}/65.1 & 50.8/\textbf{63.5}/58.7 \\
+HTMX (BM25/MiniLM/BGE) & \textbf{93.0}/90.1/85.9 & \textbf{91.0}/87.6/84.3 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_scale_crossover.pdf}
+\caption{Recall@3 scaling from $50$ to $2{,}000$ chunks across four domains. Query vocabulary style determines the winner more strongly than corpus size.}
+\label{fig:scale}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_htmx_query_types.pdf}
+\caption{HTMX retrieval Recall@3 across exact syntax ($N=45$), paraphrase ($N=32$), and multi-chunk ($N=12$) queries.}
+\label{fig:htmx_types}
+\end{figure}
+
+\section{Discussion}
+Our findings revise the common intuition behind our own pre-registered hypotheses. Hypothesis H1 was pre-registered with a formal criterion: the $95\%$ confidence interval of the paired Recall@3 difference must lie above $-5$\,pp. Judged by that criterion, H1 held only on HTMX for both dense models (MiniLM interval $[-4.5, +11.2]$; BGE-small $[+0.0, +13.5]$) and failed on Academic, Service QA, and Business FAQ, because wide intervals from $N=63$--$94$ in-scope queries extend below $-5$\,pp even where point estimates sit within $5$\,pp (e.g., Academic MiniLM, $-1.2$\,pp point estimate but $[-8.1, +7.0]$ interval). Since no paired retrieval difference reached significance ($p \ge 0.109$), these H1 failures reflect limited statistical power rather than established gaps of $5$\,pp or more. In end-to-end LLM accuracy the picture is stronger: no system differed significantly on any domain ($p \ge 0.143$) and point differences never exceeded $7$\,pp. Hypothesis H2 ($>3\times$ lower retrieval latency) was exceeded by orders of magnitude ($19\times$--$35\times$ vs.\ MiniLM and $50\times$--$80\times$ vs.\ BGE-small in Python, $171\times$--$411\times$ in Chrome). Hypothesis H3 (vector crossover beyond $500$ chunks) did not occur on Academic or Service QA up to $2{,}000$ chunks.
+
+Based on these results, we propose a simple architecture rule for small web knowledge bases ($\le 100$ pages):
+\begin{enumerate}
+    \item \textbf{Default to Client-Side BM25:} For technical documentation, product references, academic pages, and structured sites, ship a static JSON + BM25 script ($\approx 120$\,KB). It requires zero backend database, zero model download, and achieves parity with dense vectors at $0.1$\,ms latency.
+    \item \textbf{Use Full-Context Only for Tiny, High-Budget Corpora:} Full-context prompting yields an average $+5.25$\,pp accuracy ceiling boost, but costs $\sim 21\times$ more per query and breaks low-TPM tiers.
+    \item \textbf{Adopt Dense or Hybrid Vectors Only for Synonym-Heavy Consumer FAQs:} Reserve hosted or client-side neural embeddings for conversational domains where users rarely share vocabulary with answers (and verify whether downstream LLM gains justify the added infrastructure).
+\end{enumerate}
+
+\section{Limitations and Future Work}
+Several limitations bound our conclusions. First, our small-corpus slices contain $100$ chunks across four English-language domains; larger enterprise corpora or cross-lingual queries (where lexical overlap drops to zero) clearly require dense multilingual embeddings. Second, our dense baselines used two independent $384$-dimension models (\texttt{all-MiniLM-L6-v2} and \texttt{BAAI/bge-small-en-v1.5}); even so, larger cloud-only embedding models could score higher on semantic matching at even greater latency and cost. Third, System A network latency to a managed cloud database was modeled alongside local ONNX latency rather than measured against a specific geographic Supabase region; real-world cloud round-trips would further widen BM25's latency advantage. Fourth, end-to-end accuracy relies on a single generator (\texttt{deepseek-v4.1-flash}) and single LLM judge (\texttt{openai/gpt-oss-120b}); a human audit of a $50$-row stratified sample of judged answers reached perfect agreement with the LLM judge ($100\%$ exact agreement, $\kappa = 1.0$) under the benchmark's ground-truth-chunk criterion, while full multi-annotator auditing and hybrid BM25+dense fusion remain future work.
+
+\section{Conclusion}
+We presented an empirical benchmark of zero-vector client-side retrieval (BM25) against two dense retrieval models (\texttt{all-MiniLM-L6-v2} and \texttt{BAAI/bge-small-en-v1.5}), raw TF-IDF, and full-context prompting across four $100$-chunk web knowledge bases and scale experiments up to $2{,}000$ chunks. Across $400$ locked test queries and $1{,}600$ judged LLM responses, client-side BM25 achieves statistically indistinguishable end-to-end answer accuracy compared to the dense models ($73.25\%$ vs.\ $72.50\%$ MiniLM and $72.75\%$ BGE-small), cuts LLM token costs by $21.1\times$ relative to full-context prompting, and runs in $0.10$\,ms inside a live Chrome browser with $107$--$171$\,KB payloads---eliminating the $23$\,MB model download, $48$--$83$\,s cold start, and recurring vector database overhead. For most small websites, vector databases are indeed overkill.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

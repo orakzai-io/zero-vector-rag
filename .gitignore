@@ -1,0 +1,35 @@
+# Secrets & environment variables (NEVER commit .env)
+.env
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+
+# Large downloaded raw datasets & cached vector embeddings
+data/raw/
+data/embeddings/
+
+# OS / IDE / Editor
+.DS_Store
+Thumbs.db
+.rooignore
+
+# LaTeX build artifacts & temporary archives
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper_overleaf.zip
+
+# Outdated local planning / helper drafts
+architect.md
+human_judge.sh

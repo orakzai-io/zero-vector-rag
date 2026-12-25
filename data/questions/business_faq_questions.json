@@ -1,0 +1,946 @@
+{
+  "dataset": "business_faq",
+  "total_questions": 130,
+  "questions": [
+    {
+      "id": "q_1819",
+      "question": "Found an old un-cashed paycheck. How long is it good for? What to do if it's expired?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_1948",
+      "question": "Which colors can one use to fill out a check in the US?",
+      "ground_truth_chunks": [
+        "467509"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_8539",
+      "question": "Can the risk of investing in an asset be different for different investors?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_4827",
+      "question": "Are all financial advisors compensated in the same way?",
+      "ground_truth_chunks": [
+        "495791"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_5061",
+      "question": "What fiscal scrutiny can be expected from IRS in early retirement?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_1676",
+      "question": "W2 vs 1099 Employee status",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_1074",
+      "question": "How common is \u201cpass-through\u201d health insurance?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_2334",
+      "question": "How do you determine \u201cexcess cash\u201d for Enterprise Value calculations from a balance sheet?",
+      "ground_truth_chunks": [
+        "228403"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_691",
+      "question": "How to categorize credit card payments?",
+      "ground_truth_chunks": [
+        "395912"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_10979",
+      "question": "Closing a futures position",
+      "ground_truth_chunks": [
+        "148728"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_3049",
+      "question": "How to calculate my estimated taxes. 1099 MISC + Self Employment",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_9668",
+      "question": "Do stock option prices predicate the underlying stock's movement?",
+      "ground_truth_chunks": [
+        "13260"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_945",
+      "question": "Paid by an American company but working from France: where should I pay taxes?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_895",
+      "question": "California tells me I didn't file documents for an LLC that isn't mine. What do I do?",
+      "ground_truth_chunks": [
+        "416268"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_4999",
+      "question": "Looking for a good source for Financial Statements",
+      "ground_truth_chunks": [
+        "314898"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1824",
+      "question": "Is there a way to open a U.S. bank account for my LLC remotely?",
+      "ground_truth_chunks": [
+        "244808"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_766",
+      "question": "Will the ex-homeowner still owe money after a foreclosure?",
+      "ground_truth_chunks": [
+        "2996"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_10462",
+      "question": "Is it okay to be married, 30 years old and have no retirement?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_18",
+      "question": "1 EIN doing business under multiple business names",
+      "ground_truth_chunks": [
+        "88124"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_4920",
+      "question": "Does financing a portfolio on margin affect the variance of a portfolio?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_9882",
+      "question": "Money-market or cash-type ETFs for foreigners with U.S brokerage account",
+      "ground_truth_chunks": [
+        "65702"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_2204",
+      "question": "What's an economic explanation for why greeting cards are so expensive?",
+      "ground_truth_chunks": [
+        "280056"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_3189",
+      "question": "Diversify my retirement investments with a Roth IRA",
+      "ground_truth_chunks": [
+        "225395"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1322",
+      "question": "Is this follow-up after a car crash a potential scam?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_3781",
+      "question": "What is the rough estimate of salary value for a taxpayer to pay AMT?",
+      "ground_truth_chunks": [
+        "131959"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_9735",
+      "question": "What are \u201cequity assets\u201d?",
+      "ground_truth_chunks": [
+        "392317"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_6907",
+      "question": "Nominal value of shares",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_4394",
+      "question": "Transfer $50k to another person's account (in California, USA)",
+      "ground_truth_chunks": [
+        "336045"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_3530",
+      "question": "How to exclude stock from mutual fund",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_5503",
+      "question": "Tax considerations for selling a property below appraised value to family?",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_2070",
+      "question": "Advantage of credit union or local community bank over larger nationwide banks such as BOA, Chase, etc.?",
+      "ground_truth_chunks": [
+        "136438"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_6985",
+      "question": "Bed and Breakfast, Same Day Capital Gains UK",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_929",
+      "question": "Freelancer: Should I start a second bank account?",
+      "ground_truth_chunks": [
+        "367754"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_6644",
+      "question": "How to know precisely when a SWIFT is issued by a bank?",
+      "ground_truth_chunks": [
+        "175035"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_6668",
+      "question": "Approximate IT company valuation (to proximate stock options value)",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_4863",
+      "question": "How to calculate new price for bond if yield increases",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_10122",
+      "question": "Why diversify stocks/investments?",
+      "ground_truth_chunks": [
+        "570787"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2376",
+      "question": "Why do gas stations charge different amounts in the same local area?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_5254",
+      "question": "How do I calculate the quarterly returns of a stock index?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_2513",
+      "question": "How does revenue shared with someone else go into my tax return in Canada?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_5085",
+      "question": "What is vested stock and yearly dividends?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_10639",
+      "question": "Short term parking of a large inheritance?",
+      "ground_truth_chunks": [
+        "431799"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2747",
+      "question": "What evidence do I need to declare tutoring income on my income tax?",
+      "ground_truth_chunks": [
+        "540571"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_3534",
+      "question": "Why do dishonour fees exist?",
+      "ground_truth_chunks": [
+        "340329"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2713",
+      "question": "Physical Checks - Mailing",
+      "ground_truth_chunks": [
+        "29372"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5808",
+      "question": "How do you calculate return on investment for a share of stock?",
+      "ground_truth_chunks": [
+        "251824"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_68",
+      "question": "Intentions of Deductible Amount for Small Business",
+      "ground_truth_chunks": [
+        "19183"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5374",
+      "question": "What were the main causes of the spike and drop of DRYS's stock price?",
+      "ground_truth_chunks": [
+        "152688"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_8475",
+      "question": "Why I cannot find a \u201cPure Cash\u201d option in 401k investments?",
+      "ground_truth_chunks": [
+        "494655"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_8874",
+      "question": "When can you adjust for (and re-allow) a disallowed year-end (December) wash-sale loss?",
+      "ground_truth_chunks": [
+        "403025"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_8002",
+      "question": "What is the tax treatment of scrip dividends in the UK?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_5067",
+      "question": "LLC: Where should the funds for initial startup costs come from?",
+      "ground_truth_chunks": [
+        "547301"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7326",
+      "question": "Do brokers execute every trade on the exchange?",
+      "ground_truth_chunks": [
+        "584295"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_3453",
+      "question": "How does spot-futures arbitrage work in the gold market?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_9737",
+      "question": "Long(100%)-Short(-100%) investment explanation",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_9556",
+      "question": "How does pre-market trading work?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_6867",
+      "question": "Will there always be somebody selling/buying in every stock?",
+      "ground_truth_chunks": [
+        "443804"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_8702",
+      "question": "Why is early exercise generally not recommended for an in-the-money option?",
+      "ground_truth_chunks": [
+        "135363"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1670",
+      "question": "Investing in hemp producers in advance of possible legalization in Canada?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_9332",
+      "question": "What can I do with a physical stock certificate for a now-mutual company?",
+      "ground_truth_chunks": [
+        "271766"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_570",
+      "question": "Employer options when setting up 401k for employees",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_2964",
+      "question": "Unmarried Couple Splitting up with Joint Ownership of Home",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1090",
+      "question": "Need a formula to determine monthly payments received at time t if I'm reinvesting my returns",
+      "ground_truth_chunks": [
+        "518896"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_8855",
+      "question": "How do i get into investing stocks [duplicate]",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_6005",
+      "question": "Why might it be advisable to keep student debt vs. paying it off quickly?",
+      "ground_truth_chunks": [
+        "135415"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5134",
+      "question": "Why does Yahoo Finance's data for a Vanguard fund's dividend per share not match the info from Vanguard?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_3771",
+      "question": "Best way to buy Japanese yen for travel?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_7700",
+      "question": "Should I re-allocate my portfolio now or let it balance out over time?",
+      "ground_truth_chunks": [
+        "273761"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_109",
+      "question": "How to account for money earned and spent prior to establishing business bank accounts?",
+      "ground_truth_chunks": [
+        "73427"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7823",
+      "question": "Retirement Funds: Betterment vs Vanguard Life strategy vs Target Retirement",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_4845",
+      "question": "What is the difference between fund and portfolio?",
+      "ground_truth_chunks": [
+        "40424"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_9646",
+      "question": "Do common stocks and preferred stocks have any differences in terms of percentage of the company per unit they represent?",
+      "ground_truth_chunks": [
+        "556191"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1393",
+      "question": "Which is better when working as a contractor, 1099 or incorporating?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1815",
+      "question": "Rules for SEP contributions in an LLC?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_2891",
+      "question": "May I claim money earned but not received in 2012",
+      "ground_truth_chunks": [
+        "31117"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_4700",
+      "question": "Better to get loan from finance company or bank considering the drop of credit score?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_10645",
+      "question": "Explain the details and benefits of rebalancing a retirement portfolio?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1198",
+      "question": "What are the consequences of IRS \u201creclassification\u201d on both employer and employee?",
+      "ground_truth_chunks": [
+        "56718"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_3404",
+      "question": "In US, is it a good idea to hire a tax consultant for doing taxes?",
+      "ground_truth_chunks": [
+        "442110"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5906",
+      "question": "0% APR first 12 months on new credit card. Can I exceed that 30% rule of thumb and not hurt my credit score?",
+      "ground_truth_chunks": [
+        "409907"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_10497",
+      "question": "Why would you elect to apply a refund to next year's tax bill?",
+      "ground_truth_chunks": [
+        "304284"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_10558",
+      "question": "Investment strategy for 401k when rolling over soon",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_7928",
+      "question": "If I believe a stock is going to fall, what options do I have to invest on this?",
+      "ground_truth_chunks": [
+        "480967"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7734",
+      "question": "Can PE ratio of stocks be compared to other investments?",
+      "ground_truth_chunks": [
+        "226070"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_859",
+      "question": "Any reason to keep around my account with my old, 'big' bank?",
+      "ground_truth_chunks": [
+        "449630"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2010",
+      "question": "Paypal website donations without being a charity",
+      "ground_truth_chunks": [
+        "44256"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_4681",
+      "question": "How to fix Finance::Quote to pull quotes in GnuCash",
+      "ground_truth_chunks": [
+        "181909"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7329",
+      "question": "Does Implied Volatilty factor in all known future events?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1157",
+      "question": "Personal taxes for Shopify / Paypal shop?",
+      "ground_truth_chunks": [
+        "272425"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_3008",
+      "question": "What are my chances at getting a mortgage with Terrible credit but High income",
+      "ground_truth_chunks": [
+        "231688"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7448",
+      "question": "If an index goes up because an underlying company issues more shares, what happens to the ETF",
+      "ground_truth_chunks": [
+        "418150"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_849",
+      "question": "Accounting for reimbursements that exceed actual expenses",
+      "ground_truth_chunks": [
+        "557186"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1826",
+      "question": "Is the contribution towards Employment Insurance (EI) wasted if I never get fired, or are my premiums refunded?",
+      "ground_truth_chunks": [
+        "401731"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_26",
+      "question": "Applying for and receiving business credit",
+      "ground_truth_chunks": [
+        "285255"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5155",
+      "question": "For insurance, why should you refuse $4,000/year for only 10 years and prefer $500/year indefinitely?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_3149",
+      "question": "Tips for insurance coverage for one-man-teams",
+      "ground_truth_chunks": [
+        "490223"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_810",
+      "question": "Can I open a bank account in the US remotely? Will I pay taxes for the money on it?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_885",
+      "question": "How long do credit cards keep working after you disappear?",
+      "ground_truth_chunks": [
+        "337165"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7096",
+      "question": "What's the formula for profits and losses when I delta hedge?",
+      "ground_truth_chunks": [
+        "482238"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5150",
+      "question": "What credit card information are offline US merchants allowed to collect for purposes other than the transaction?",
+      "ground_truth_chunks": [
+        "229937"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_10827",
+      "question": "How much should I be contributing to my 401k given my employer's contribution?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_2181",
+      "question": "What are the risks & rewards of being a self-employed independent contractor / consultant vs. being a permanent employee?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_2443",
+      "question": "What are some way to transfer money from Hong Kong to India on a monthly basis?",
+      "ground_truth_chunks": [
+        "305579"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5045",
+      "question": "Why are we taxed on revenue and companies on profit?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_5646",
+      "question": "Do I need multiple credit monitoring services?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_2407",
+      "question": "How long to wait after getting a mortgage to increase my credit limit?",
+      "ground_truth_chunks": [
+        "294327"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5241",
+      "question": "Mortgage vs. Cash for U.S. home buy now",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_3033",
+      "question": "Tax consequences of changing state residency?",
+      "ground_truth_chunks": [
+        "571430"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_6635",
+      "question": "Why don't share prices of a company rise every other Friday when the company buys shares for its own employees?",
+      "ground_truth_chunks": [
+        "102449"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_10482",
+      "question": "Rollover into bond fund to do dollar cost averaging [duplicate]",
+      "ground_truth_chunks": [
+        "549072"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2395",
+      "question": "Freelance site with lowest commission fees?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1159",
+      "question": "what is the best way to do a freelancing job over the summer for a student",
+      "ground_truth_chunks": [
+        "496064"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1469",
+      "question": "Why do some companies report how well their EBITDA performed even if their overall net profit did equally well?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_6009",
+      "question": "Why can low volume move a stock price drastically?",
+      "ground_truth_chunks": [
+        "228983"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_4031",
+      "question": "28 years old and just inherited large amount of money and real estate - unsure what to do with it",
+      "ground_truth_chunks": [
+        "115741"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2088",
+      "question": "How would I go about selling the stock of a privately held company?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_10183",
+      "question": "How are various types of income taxed differently in the USA?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_5951",
+      "question": "Why can't house prices be out of tune with salaries",
+      "ground_truth_chunks": [
+        "418034"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_3767",
+      "question": "What should I be doing to protect myself from identity theft?",
+      "ground_truth_chunks": [
+        "368679"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5264",
+      "question": "Does a company's stock price give any indication to or affect their revenue?",
+      "ground_truth_chunks": [
+        "371720"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_2306",
+      "question": "To whom should I report fraud on both of my credit cards?",
+      "ground_truth_chunks": [
+        "581889"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5255",
+      "question": "Thrift Saving Plan (TSP) Share Price Charts",
+      "ground_truth_chunks": [
+        "75112"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_106",
+      "question": "What approaches are there for pricing a small business?",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_8202",
+      "question": "What accounted for DXJR's huge drop in stock price?",
+      "ground_truth_chunks": [
+        "513258"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_7377",
+      "question": "What type of returns Vanguard is quoting?",
+      "ground_truth_chunks": [
+        "579557"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_10034",
+      "question": "Tax implications of holding EWU (or other such UK ETFs) as a US citizen?",
+      "ground_truth_chunks": [
+        "480749"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_6554",
+      "question": "Mutual fund value went down, shares went up, no action taken by me",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1933",
+      "question": "UK sole trader who often buys products/services on behalf of clients \u2013 do I deduct from declared income or claim as allowable expenses?",
+      "ground_truth_chunks": [
+        "183612"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_9598",
+      "question": "How do index funds actually work?",
+      "ground_truth_chunks": [
+        "379311"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_604",
+      "question": "Is there a dollar amount that, when adding Massachusetts Sales Tax, precisely equals $200?",
+      "ground_truth_chunks": [
+        "451443"
+      ],
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zero-Vector Browser Retrieval Benchmark</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 1050px; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
+        h1 { margin-bottom: 0.25rem; }
+        .subtitle { color: #475569; margin-bottom: 1.5rem; }
+        .controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+        select, button { padding: 0.5rem 0.9rem; font-size: 0.95rem; border-radius: 6px; border: 1px solid #cbd5e1; }
+        button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+        button:disabled { background: #94a3b8; cursor: not-allowed; }
+        button.secondary { background: #0f172a; }
+        label { font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.88rem; }
+        th, td { border: 1px solid #e2e8f0; padding: 0.5rem 0.65rem; text-align: left; }
+        th { background: #f8fafc; font-weight: 600; }
+        #log { margin-top: 1.25rem; padding: 0.9rem; background: #0f172a; color: #e2e8f0; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; max-height: 320px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>Client-Side Browser Retrieval Benchmark</h1>
+    <p class="subtitle">Measures real Chrome cold-start, warm-cache query latency, payload size, and JS heap memory for BM25, TF-IDF, and Transformers.js (all-MiniLM-L6-v2).</p>
+
+    <div class="controls">
+        <select id="datasetSelect">
+            <option value="all" selected>All 4 Datasets (HTMX + Academic + Business + Service)</option>
+            <option value="htmx">HTMX Docs (100 chunks)</option>
+            <option value="academic">Academic / SciFact (100 chunks)</option>
+            <option value="business_faq">Business FAQ / FiQA (100 chunks)</option>
+            <option value="service_faq">Service QA / NFCorpus (100 chunks)</option>
+        </select>
+        <label>
+            <input type="checkbox" id="includeVector" checked />
+            Include Transformers.js MiniLM (~23 MB ONNX)
+        </label>
+        <button id="runBtn">Run Browser Benchmark</button>
+        <button id="exportBtn" class="secondary" disabled>Download CSV</button>
+    </div>
+
+    <table id="summaryTable">
+        <thead>
+            <tr>
+                <th>Dataset</th>
+                <th>System</th>
+                <th>Payload / Model Size</th>
+                <th>Cold Start / Index (ms)</th>
+                <th>Median Query (ms)</th>
+                <th>P95 Query (ms)</th>
+                <th>Recall@3</th>
+                <th>JS Heap (MB)</th>
+            </tr>
+        </thead>
+        <tbody id="summaryBody">
+            <tr><td colspan="8">Click "Run Browser Benchmark" to measure real Chrome timing...</td></tr>
+        </tbody>
+    </table>
+
+    <div id="log">Ready. Serve the repo root with `python3 -m http.server 8000` and open http://localhost:8000/browser_bench/</div>
+
+    <!-- Reuse exact project client-side BM25 & TF-IDF implementations -->
+    <script src="../src/retrieval/bm25.js"></script>
+    <script src="../src/retrieval/tfidf.js"></script>
+
+    <script type="module">
+        const ALL_DATASETS = ["htmx", "academic", "business_faq", "service_faq"];
+        const logEl = document.getElementById("log");
+        const tbody = document.getElementById("summaryBody");
+        const runBtn = document.getElementById("runBtn");
+        const exportBtn = document.getElementById("exportBtn");
+        let lastResults = [];
+
+        function log(msg) {
+            logEl.textContent += "\n" + msg;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function percentile(arr, p) {
+            if (!arr.length) return 0;
+            const sorted = [...arr].sort((a, b) => a - b);
+            const idx = Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length));
+            return sorted[idx];
+        }
+
+        function median(arr) {
+            return percentile(arr, 50);
+        }
+
+        function getHeapMB() {
+            if (performance && performance.memory) {
+                return (performance.memory.usedJSHeapSize / (1024 * 1024)).toFixed(1);
+            }
+            return "N/A";
+        }
+
+        function cosineSim(a, b) {
+            let dot = 0.0;
+            for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
+            return dot;
+        }
+
+        function calcRecallAt3(retrievedIds, gtIds) {
+            if (!gtIds || !gtIds.length) return null;
+            const top3 = retrievedIds.slice(0, 3);
+            return gtIds.some(gt => top3.includes(gt)) ? 1.0 : 0.0;
+        }
+
+        async function loadVectorExtractor() {
+            log("Loading @xenova/transformers (Xenova/all-MiniLM-L6-v2)...");
+            const tCold0 = performance.now();
+            const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js");
+            env.allowLocalModels = false;
+            env.useBrowserCache = true;
+            const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
+                quantized: true,
+                progress_callback: (p) => {
+                    if (p.status === "progress" && p.file && p.progress && Math.round(p.progress) % 25 === 0) {
+                        log(`  Downloading ${p.file}: ${p.progress.toFixed(0)}%`);
+                    }
+                }
+            });
+            const modelLoadMs = performance.now() - tCold0;
+            log(`Transformers.js model ready in ${modelLoadMs.toFixed(0)} ms.`);
+            return { extractor, modelLoadMs };
+        }
+
+        async function benchmarkOneDataset(dataset, allParams, bm25JsBytes, vectorState) {
+            const [chunksResp, qResp] = await Promise.all([
+                fetch(`../data/chunks/${dataset}.json`),
+                fetch(`../data/questions/${dataset}_questions.json`),
+            ]);
+            if (!chunksResp.ok || !qResp.ok) {
+                throw new Error(`Failed loading ${dataset} JSON files.`);
+            }
+
+            const chunksJson = await chunksResp.json();
+            const qJson = await qResp.json();
+            const chunksBytes = JSON.stringify(chunksJson).length;
+            const chunks = chunksJson.chunks;
+            const testQuestions = qJson.questions.filter(q => q.split === "test");
+            const params = allParams[dataset] || { k1: 1.2, b: 0.75, use_stemming: true };
+
+            log(`\n[${dataset.toUpperCase()}] Loaded ${chunks.length} chunks (${(chunksBytes / 1024).toFixed(1)} KB) and ${testQuestions.length} test Qs.`);
+
+            // 1. System B: Client-side BM25
+            const tBm25Cold0 = performance.now();
+            const bm25 = new window.BM25Retriever(params.k1, params.b, params.use_stemming);
+            bm25.fit(chunks);
+            const bm25ColdMs = performance.now() - tBm25Cold0;
+
+            const bm25Lats = [];
+            const bm25Recalls = [];
+            for (const q of testQuestions) {
+                const t0 = performance.now();
+                const hits = bm25.search(q.question, 3);
+                bm25Lats.push(performance.now() - t0);
+                const r3 = calcRecallAt3(hits.map(h => h.id), q.ground_truth_chunks);
+                if (r3 !== null) bm25Recalls.push(r3);
+            }
+            lastResults.push({
+                dataset,
+                system: "BM25 (Client JS)",
+                payload: `${((bm25JsBytes + chunksBytes) / 1024).toFixed(1)} KB`,
+                cold_ms: bm25ColdMs.toFixed(2),
+                med_ms: median(bm25Lats).toFixed(3),
+                p95_ms: percentile(bm25Lats, 95).toFixed(3),
+                recall3: `${((bm25Recalls.reduce((a, b) => a + b, 0) / bm25Recalls.length) * 100).toFixed(1)}%`,
+                heap_mb: getHeapMB(),
+            });
+            log(`  [BM25] Cold: ${bm25ColdMs.toFixed(2)} ms | Med: ${median(bm25Lats).toFixed(3)} ms`);
+            renderResults(lastResults);
+
+            // 2. Ablation: Client-side TF-IDF
+            const tTfCold0 = performance.now();
+            const tfidf = new window.TFIDFRetriever(params.use_stemming);
+            tfidf.fit(chunks);
+            const tfColdMs = performance.now() - tTfCold0;
+
+            const tfLats = [];
+            const tfRecalls = [];
+            for (const q of testQuestions) {
+                const t0 = performance.now();
+                const hits = tfidf.search(q.question, 3);
+                tfLats.push(performance.now() - t0);
+                const r3 = calcRecallAt3(hits.map(h => h.id), q.ground_truth_chunks);
+                if (r3 !== null) tfRecalls.push(r3);
+            }
+            lastResults.push({
+                dataset,
+                system: "TF-IDF (Client JS)",
+                payload: `${((chunksBytes + 1811) / 1024).toFixed(1)} KB`,
+                cold_ms: tfColdMs.toFixed(2),
+                med_ms: median(tfLats).toFixed(3),
+                p95_ms: percentile(tfLats, 95).toFixed(3),
+                recall3: `${((tfRecalls.reduce((a, b) => a + b, 0) / tfRecalls.length) * 100).toFixed(1)}%`,
+                heap_mb: getHeapMB(),
+            });
+            renderResults(lastResults);
+
+            // 3. System C: Browser Vector RAG (Transformers.js)
+            if (vectorState && vectorState.extractor) {
+                log(`  [Vector] Embedding ${chunks.length} chunks in browser...`);
+                const chunkVecs = [];
+                const tEmb0 = performance.now();
+                for (const c of chunks) {
+                    const out = await vectorState.extractor(c.text, { pooling: "mean", normalize: true });
+                    chunkVecs.push({ id: c.id, vec: out.data });
+                }
+                const embedAllMs = performance.now() - tEmb0;
+
+                const vecLats = [];
+                const vecRecalls = [];
+                for (const q of testQuestions) {
+                    const t0 = performance.now();
+                    const qOut = await vectorState.extractor(q.question, { pooling: "mean", normalize: true });
+                    const qVec = qOut.data;
+                    const scored = chunkVecs.map(cv => ({ id: cv.id, score: cosineSim(cv.vec, qVec) }));
+                    scored.sort((a, b) => b.score - a.score);
+                    vecLats.push(performance.now() - t0);
+                    const r3 = calcRecallAt3(scored.slice(0, 3).map(s => s.id), q.ground_truth_chunks);
+                    if (r3 !== null) vecRecalls.push(r3);
+                }
+
+                lastResults.push({
+                    dataset,
+                    system: "Browser Vector (Transformers.js)",
+                    payload: "~23.0 MB ONNX + JSON",
+                    cold_ms: (vectorState.modelLoadMs + embedAllMs).toFixed(0),
+                    med_ms: median(vecLats).toFixed(2),
+                    p95_ms: percentile(vecLats, 95).toFixed(2),
+                    recall3: `${((vecRecalls.reduce((a, b) => a + b, 0) / vecRecalls.length) * 100).toFixed(1)}%`,
+                    heap_mb: getHeapMB(),
+                });
+                log(`  [Vector] Index: ${embedAllMs.toFixed(0)} ms | Med: ${median(vecLats).toFixed(2)} ms`);
+                renderResults(lastResults);
+            }
+        }
+
+        async function runBenchmark() {
+            if (window.location.protocol === "file:") {
+                logEl.textContent = "[ERROR] Do not open index.html directly via file://.\nRun `python3 -m http.server 8000` in research_paper/ and open http://localhost:8000/browser_bench/";
+                return;
+            }
+            runBtn.disabled = true;
+            exportBtn.disabled = true;
+            lastResults = [];
+            const choice = document.getElementById("datasetSelect").value;
+            const targets = choice === "all" ? ALL_DATASETS : [choice];
+            const runVector = document.getElementById("includeVector").checked;
+            logEl.textContent = `Starting benchmark for: ${targets.join(", ")}...`;
+            tbody.innerHTML = '<tr><td colspan="8">Running...</td></tr>';
+
+            try {
+                const [paramsResp, bm25CodeResp] = await Promise.all([
+                    fetch(`../src/retrieval/bm25_params.json`),
+                    fetch(`../src/retrieval/bm25.js`),
+                ]);
+                if (!paramsResp.ok || !bm25CodeResp.ok) {
+                    throw new Error("HTTP error loading bm25_params.json or bm25.js. Serve from research_paper/ root!");
+                }
+                const allParams = await paramsResp.json();
+                const bm25JsBytes = (await bm25CodeResp.text()).length;
+
+                let vectorState = null;
+                if (runVector) {
+                    try {
+                        vectorState = await loadVectorExtractor();
+                    } catch (vecErr) {
+                        log(`[Browser Vector WARN] ${vecErr.message}`);
+                    }
+                }
+
+                for (const ds of targets) {
+                    await benchmarkOneDataset(ds, allParams, bm25JsBytes, vectorState);
+                }
+
+                exportBtn.disabled = false;
+                log("\nAll benchmarks complete! Click 'Download CSV' to save.");
+            } catch (err) {
+                log(`[ERROR] ${err.message}`);
+            } finally {
+                runBtn.disabled = false;
+            }
+        }
+
+        function renderResults(rows) {
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td>${r.dataset.toUpperCase()}</td>
+                    <td><strong>${r.system}</strong></td>
+                    <td>${r.payload}</td>
+                    <td>${r.cold_ms}</td>
+                    <td>${r.med_ms}</td>
+                    <td>${r.p95_ms}</td>
+                    <td>${r.recall3}</td>
+                    <td>${r.heap_mb}</td>
+                </tr>
+            `).join("");
+        }
+
+        exportBtn.addEventListener("click", () => {
+            if (!lastResults.length) return;
+            const headers = ["dataset", "system", "payload", "cold_ms", "med_ms", "p95_ms", "recall3", "heap_mb"];
+            const csv = [
+                headers.join(","),
+                ...lastResults.map(r => headers.map(h => `"${r[h]}"`).join(","))
+            ].join("\n");
+            const blob = new Blob([csv], { type: "text/csv" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            const suffix = lastResults.length > 3 ? "all" : lastResults[0].dataset;
+            a.download = `browser_benchmark_${suffix}.csv`;
+            a.click();
+        });
+
+        runBtn.addEventListener("click", runBenchmark);
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# ==============================================================================
+# Research Benchmark Dependencies
+# "When Vector Databases Are Overkill"
+# ==============================================================================
+
+# 1. Benchmark Datasets (BEIR Suite from Hugging Face Hub)
+datasets>=2.14.0            # Automated loading of SciFact, NFCorpus, and FiQA benchmarks
+
+# 2. Dense Vector Retrieval (Systems A & C)
+fastembed>=0.3.0            # Ultra-lightweight ONNX runtime for all-MiniLM-L6-v2 (Zero PyTorch, ~20 MB)
+# sentence-transformers>=2.2.0 # Optional: Full PyTorch backend (heavy, ~1.5 GB with CUDA)
+
+# 3. Sparse Retrieval Baseline (System B)
+rank-bm25>=0.2.2            # Reference Okapi BM25 implementation for cross-validation
+
+# 4. Data Processing, Matrices & Statistics (Metrics, McNemar's Test, Bootstrap CIs)
+numpy>=1.24.0               # Matrix math, cosine similarity dot-products
+pandas>=2.0.0               # Benchmark tabular logging, CSV result generation
+scipy>=1.10.0               # McNemar's test for paired statistical significance
+scikit-learn>=1.3.0         # TF-IDF ablation baseline, cosine metrics
+
+# 5. LLM Answer Generation & LLM Judge Evaluation (Groq / GPT oss 120B)
+openai>=1.0.0               # Client for Groq API (generation) and Judge API (answer accuracy)
+
+# 6. Publication Figures & Result Charts
+matplotlib>=3.7.0           # Publication-ready plots (Latency vs Accuracy, Crossover curve)
+seaborn>=0.12.0             # Heatmaps and statistical error-bar plots
+
+# 7. Utilities & Network
+tqdm>=4.65.0                # Live terminal progress bars during experiment runs
+requests>=2.31.0            # HTTP client for API latency measurements

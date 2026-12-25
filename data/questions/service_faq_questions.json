@@ -1,0 +1,1225 @@
+{
+  "dataset": "service_faq",
+  "total_questions": 130,
+  "questions": [
+    {
+      "id": "q_PLAIN-741",
+      "question": "BPH",
+      "ground_truth_chunks": [
+        "MED-3874"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-827",
+      "question": "carcinogens",
+      "ground_truth_chunks": [
+        "MED-2568",
+        "MED-4551",
+        "MED-2992",
+        "MED-1143",
+        "MED-2575",
+        "MED-2644",
+        "MED-4053",
+        "MED-4194",
+        "MED-4436",
+        "MED-4546"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2187",
+      "question": "suppositories",
+      "ground_truth_chunks": [
+        "MED-1240"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1983",
+      "question": "rapamycin",
+      "ground_truth_chunks": [
+        "MED-2513"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2061",
+      "question": "seafood",
+      "ground_truth_chunks": [
+        "MED-2494",
+        "MED-2644",
+        "MED-1265",
+        "MED-4551",
+        "MED-3585",
+        "MED-3617",
+        "MED-4182",
+        "MED-4359",
+        "MED-4375",
+        "MED-4727",
+        "MED-4908",
+        "MED-4946",
+        "MED-5169"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-3221",
+      "question": "Dietary Theory of Alzheimer's",
+      "ground_truth_chunks": [
+        "MED-4790",
+        "MED-3585"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-3382",
+      "question": "Are Artificial Colors Bad for You?",
+      "ground_truth_chunks": [
+        "MED-3378",
+        "MED-2992"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-902",
+      "question": "chlorophyll",
+      "ground_truth_chunks": [
+        "MED-4194"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-143",
+      "question": "Are Dental X-Rays Safe?",
+      "ground_truth_chunks": [
+        "MED-3617",
+        "MED-5331"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1919",
+      "question": "poultry workers",
+      "ground_truth_chunks": [
+        "MED-4436"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1151",
+      "question": "factory farming practices",
+      "ground_truth_chunks": [
+        "MED-2700",
+        "MED-5169",
+        "MED-4436",
+        "MED-4594",
+        "MED-4790",
+        "MED-4794",
+        "MED-5108"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-102",
+      "question": "Stopping Heart Disease in Childhood",
+      "ground_truth_chunks": [
+        "MED-3254",
+        "MED-5331"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2620",
+      "question": "Phytates for the Treatment of Cancer",
+      "ground_truth_chunks": [
+        "MED-2568",
+        "MED-2575",
+        "MED-3714"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1309",
+      "question": "halibut",
+      "ground_truth_chunks": [
+        "MED-4182"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1772",
+      "question": "organotins",
+      "ground_truth_chunks": [
+        "MED-4727"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-3422",
+      "question": "Vitamin Supplements Worth Taking",
+      "ground_truth_chunks": [
+        "MED-5128"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-977",
+      "question": "crib death",
+      "ground_truth_chunks": [
+        "MED-4399"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-3442",
+      "question": "The Healthiest Vegetables",
+      "ground_truth_chunks": [
+        "MED-5159",
+        "MED-3548",
+        "MED-3549",
+        "MED-4053",
+        "MED-4281",
+        "MED-4590"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1579",
+      "question": "mastitis",
+      "ground_truth_chunks": [
+        "MED-4667"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-23",
+      "question": "How to Reduce Exposure to Alkylphenols Through Your Diet",
+      "ground_truth_chunks": [
+        "MED-2644",
+        "MED-4551",
+        "MED-3585",
+        "MED-5331"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-3322",
+      "question": "Veggies vs. Cancer",
+      "ground_truth_chunks": [
+        "MED-2926",
+        "MED-1527",
+        "MED-1530",
+        "MED-1531",
+        "MED-3841",
+        "MED-2150",
+        "MED-2568",
+        "MED-2575"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2250",
+      "question": "tongue worm",
+      "ground_truth_chunks": [
+        "MED-4359"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1679",
+      "question": "myelopathy",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1183",
+      "question": "Finland",
+      "ground_truth_chunks": [
+        "MED-1265"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-1453",
+      "question": "junk food",
+      "ground_truth_chunks": [
+        "MED-2797",
+        "MED-3348",
+        "MED-3597",
+        "MED-1143",
+        "MED-1527",
+        "MED-1530",
+        "MED-1531",
+        "MED-2221",
+        "MED-2722",
+        "MED-2292",
+        "MED-4590",
+        "MED-5056"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-593",
+      "question": "apnea",
+      "ground_truth_chunks": [
+        "MED-4399"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2051",
+      "question": "saturated fat",
+      "ground_truth_chunks": [
+        "MED-4551",
+        "MED-2797",
+        "MED-3251",
+        "MED-3254",
+        "MED-3585",
+        "MED-2292",
+        "MED-2644",
+        "MED-2999",
+        "MED-4036",
+        "MED-5108"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2960",
+      "question": "Pharmacists Versus Health Food Store Employees: Who Gives Better Advice?",
+      "ground_truth_chunks": [
+        "MED-4370"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-2550",
+      "question": "Barriers to Heart Disease Prevention",
+      "ground_truth_chunks": [
+        "MED-2527"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-153",
+      "question": "How Should I Take Probiotics?",
+      "ground_truth_chunks": [
+        "MED-3679",
+        "MED-3680",
+        "MED-5331"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_PLAIN-112",
+      "question": "Food Dyes and ADHD",
+      "ground_truth_chunks": [
+        "MED-3378",
+        "MED-3385",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-371",
+      "question": "Any update on the scary in vitro avocado data?",
+      "ground_truth_chunks": [
+        "MED-861"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1690",
+      "question": "National Academy of Sciences",
+      "ground_truth_chunks": [
+        "MED-3597"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3372",
+      "question": "The Healthiest Sweetener",
+      "ground_truth_chunks": [
+        "MED-5056"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-280",
+      "question": "Mercury Testing Recommended Before Pregnancy",
+      "ground_truth_chunks": [
+        "MED-4375",
+        "MED-4546",
+        "MED-4946"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2730",
+      "question": "Anti-Angiogenesis: Cutting Off Tumor Supply Lines",
+      "ground_truth_chunks": [
+        "MED-3548",
+        "MED-3549",
+        "MED-4222",
+        "MED-4226"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-872",
+      "question": "chanterelle mushrooms",
+      "ground_truth_chunks": [
+        "MED-4650"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-196",
+      "question": "Should We Avoid Titanium Dioxide?",
+      "ground_truth_chunks": [
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-430",
+      "question": "Are krill oil supplements better than fish oil capsules?",
+      "ground_truth_chunks": [
+        "MED-927"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1857",
+      "question": "phytic acid",
+      "ground_truth_chunks": [
+        "MED-2575",
+        "MED-2568"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1109",
+      "question": "endocrine disruptors",
+      "ground_truth_chunks": [
+        "MED-2494",
+        "MED-2644",
+        "MED-4551",
+        "MED-3585"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2750",
+      "question": "Preventing the Common Cold with Probiotics?",
+      "ground_truth_chunks": [
+        "MED-3680",
+        "MED-3679"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2840",
+      "question": "Benefits of Fenugreek Seeds",
+      "ground_truth_chunks": [
+        "MED-3811"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3412",
+      "question": "Plant vs. Cow Calcium",
+      "ground_truth_chunks": [
+        "MED-5108",
+        "MED-3597"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-838",
+      "question": "carrageenan",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1249",
+      "question": "genetic manipulation",
+      "ground_truth_chunks": [
+        "MED-4753"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2375",
+      "question": "whiting",
+      "ground_truth_chunks": [
+        "MED-5169"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2650",
+      "question": "Turmeric Curcumin and Osteoarthritis",
+      "ground_truth_chunks": [
+        "MED-2797"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3085",
+      "question": "The Difficulty of Arriving at a Vitamin D Recommendation",
+      "ground_truth_chunks": [
+        "MED-4573"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2220",
+      "question": "tempeh",
+      "ground_truth_chunks": [
+        "MED-4546"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1940",
+      "question": "prolactin",
+      "ground_truth_chunks": [
+        "MED-3801",
+        "MED-3796"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-12",
+      "question": "Exploiting Autophagy to Live Longer",
+      "ground_truth_chunks": [
+        "MED-2513",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2311",
+      "question": "veal",
+      "ground_truth_chunks": [
+        "MED-4594"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-792",
+      "question": "cadaverine",
+      "ground_truth_chunks": [
+        "MED-4546"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-761",
+      "question": "breast pain",
+      "ground_truth_chunks": [
+        "MED-3796",
+        "MED-3801"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-771",
+      "question": "bronchiolitis obliterans",
+      "ground_truth_chunks": [
+        "MED-3385"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1837",
+      "question": "pesticides",
+      "ground_truth_chunks": [
+        "MED-2494",
+        "MED-3585",
+        "MED-1143",
+        "MED-4532",
+        "MED-5108",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-660",
+      "question": "beans",
+      "ground_truth_chunks": [
+        "MED-2513",
+        "MED-2575",
+        "MED-2568",
+        "MED-2999",
+        "MED-2797",
+        "MED-1527",
+        "MED-1530",
+        "MED-1531",
+        "MED-2527",
+        "MED-2722",
+        "MED-2221",
+        "MED-2150",
+        "MED-2292",
+        "MED-3348",
+        "MED-3548",
+        "MED-3549",
+        "MED-4106",
+        "MED-4281",
+        "MED-4727",
+        "MED-5159"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2092",
+      "question": "sirtuins",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-186",
+      "question": "Best Treatment for Constipation",
+      "ground_truth_chunks": [
+        "MED-3904",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2343",
+      "question": "vitamin K",
+      "ground_truth_chunks": [
+        "MED-5108"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2540",
+      "question": "Does Cholesterol Size Matter?",
+      "ground_truth_chunks": [
+        "MED-1882",
+        "MED-3254"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-806",
+      "question": "caloric restriction",
+      "ground_truth_chunks": [
+        "MED-2513"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1601",
+      "question": "memory",
+      "ground_truth_chunks": [
+        "MED-2644",
+        "MED-2663",
+        "MED-4551",
+        "MED-4790",
+        "MED-4946"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-721",
+      "question": "BMAA",
+      "ground_truth_chunks": [
+        "MED-1265"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-478",
+      "question": "accidents",
+      "ground_truth_chunks": [
+        "MED-4222"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1398",
+      "question": "IGF-1",
+      "ground_truth_chunks": [
+        "MED-2513",
+        "MED-1634",
+        "MED-4226",
+        "MED-4222"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2480",
+      "question": "Preventing Ulcerative Colitis with Diet",
+      "ground_truth_chunks": [
+        "MED-1418"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1429",
+      "question": "Iowa Women\u2019s Health Study",
+      "ground_truth_chunks": [
+        "MED-2757"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2770",
+      "question": "Flaxseeds & Breast Cancer Survival: Clinical Evidence",
+      "ground_truth_chunks": [
+        "MED-3841",
+        "MED-3866",
+        "MED-3874"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1320",
+      "question": "Harvard Physicians\u2019 Study II",
+      "ground_truth_chunks": [
+        "MED-2757"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1008",
+      "question": "deafness",
+      "ground_truth_chunks": [
+        "MED-4532"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2040",
+      "question": "salmon",
+      "ground_truth_chunks": [
+        "MED-2644",
+        "MED-4551",
+        "MED-5169"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1877",
+      "question": "plant-based diet",
+      "ground_truth_chunks": [
+        "MED-3585",
+        "MED-3597",
+        "MED-3796",
+        "MED-3801",
+        "MED-3811"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-583",
+      "question": "antinutrients",
+      "ground_truth_chunks": [
+        "MED-2575",
+        "MED-2568"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2209",
+      "question": "taro",
+      "ground_truth_chunks": [
+        "MED-4635"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1527",
+      "question": "liver disease",
+      "ground_truth_chunks": [
+        "MED-2527",
+        "MED-3811",
+        "MED-1857",
+        "MED-5169"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-56",
+      "question": "Foods for Glaucoma",
+      "ground_truth_chunks": [
+        "MED-2896",
+        "MED-2893",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1496",
+      "question": "leeks",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1995",
+      "question": "red tea",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1762",
+      "question": "oral intraepithelial neoplasia",
+      "ground_truth_chunks": [
+        "MED-3714"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3271",
+      "question": "Saturated Fat & Cancer Progression",
+      "ground_truth_chunks": [
+        "MED-1527",
+        "MED-1530",
+        "MED-1531"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-499",
+      "question": "African-American",
+      "ground_truth_chunks": [
+        "MED-2896",
+        "MED-1115",
+        "MED-3874"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2156",
+      "question": "stevia",
+      "ground_truth_chunks": [
+        "MED-4867"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-418",
+      "question": "Fresh fruit versus frozen--which is better?",
+      "ground_truth_chunks": [
+        "MED-3714"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1741",
+      "question": "nuts",
+      "ground_truth_chunks": [
+        "MED-2575",
+        "MED-2568",
+        "MED-2896",
+        "MED-1527",
+        "MED-1530",
+        "MED-1531",
+        "MED-2527",
+        "MED-2221",
+        "MED-2150",
+        "MED-2893",
+        "MED-3617",
+        "MED-3841",
+        "MED-4281",
+        "MED-4727"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2630",
+      "question": "Alkylphenol Endocrine Disruptors and Allergies",
+      "ground_truth_chunks": [
+        "MED-4551",
+        "MED-2644",
+        "MED-3585",
+        "MED-4727"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1645",
+      "question": "molasses",
+      "ground_truth_chunks": [
+        "MED-5056"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2690",
+      "question": "Chronic Headaches and Pork Tapeworms",
+      "ground_truth_chunks": [
+        "MED-3169"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-207",
+      "question": "Avoiding Cooked Meat Carcinogens",
+      "ground_truth_chunks": [
+        "MED-4053",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1700",
+      "question": "Native Americans",
+      "ground_truth_chunks": [
+        "MED-2999"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2510",
+      "question": "Coffee and Artery Function",
+      "ground_truth_chunks": [
+        "MED-1634"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-510",
+      "question": "airport scanners",
+      "ground_truth_chunks": [
+        "MED-3617"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2820",
+      "question": "Preventing Strokes with Diet",
+      "ground_truth_chunks": [
+        "MED-4106"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1119",
+      "question": "energy drinks",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2670",
+      "question": "Is Caramel Color Carcinogenic?",
+      "ground_truth_chunks": [
+        "MED-2992",
+        "MED-3378"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-934",
+      "question": "coffee",
+      "ground_truth_chunks": [
+        "MED-1634",
+        "MED-3796",
+        "MED-4857"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1441",
+      "question": "Japan",
+      "ground_truth_chunks": [
+        "MED-2513",
+        "MED-2644",
+        "MED-4551",
+        "MED-2999",
+        "MED-1418",
+        "MED-1527",
+        "MED-1530",
+        "MED-1531",
+        "MED-2893",
+        "MED-3874",
+        "MED-4635",
+        "MED-4867"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2810",
+      "question": "Apple Juice May Be Worse Than Sugar Water",
+      "ground_truth_chunks": [
+        "MED-4091"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2386",
+      "question": "worms",
+      "ground_truth_chunks": [
+        "MED-3169",
+        "MED-4359"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1161",
+      "question": "fava beans",
+      "ground_truth_chunks": [
+        "MED-4281"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3302",
+      "question": "Fish Fog",
+      "ground_truth_chunks": [
+        "MED-4946"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3097",
+      "question": "Amyloid and Apple Juice",
+      "ground_truth_chunks": [
+        "MED-4590"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2167",
+      "question": "subsidies",
+      "ground_truth_chunks": [
+        "MED-2722"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1506",
+      "question": "leucine",
+      "ground_truth_chunks": [
+        "MED-2513"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1887",
+      "question": "poisonous plants",
+      "ground_truth_chunks": [
+        "MED-5159"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-671",
+      "question": "benzene",
+      "ground_truth_chunks": [
+        "MED-4857"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1193",
+      "question": "flax oil",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-645",
+      "question": "bagels",
+      "ground_truth_chunks": [
+        "MED-2039"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1387",
+      "question": "hyperactivity",
+      "ground_truth_chunks": [
+        "MED-3378"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3281",
+      "question": "Aluminum in Vaccines vs. Food",
+      "ground_truth_chunks": [
+        "MED-4908",
+        "MED-4532"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2570",
+      "question": "Diabetics Should Take Their Pulses",
+      "ground_truth_chunks": [
+        "MED-3811",
+        "MED-3866"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1225",
+      "question": "fructose",
+      "ground_truth_chunks": [
+        "MED-1259",
+        "MED-4091"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-711",
+      "question": "blood clots",
+      "ground_truth_chunks": [
+        "MED-398",
+        "MED-3841",
+        "MED-4650"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1409",
+      "question": "industrial toxins",
+      "ground_truth_chunks": [
+        "MED-2494",
+        "MED-2644",
+        "MED-4551",
+        "MED-3585",
+        "MED-4182",
+        "MED-4436",
+        "MED-4532"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2177",
+      "question": "sulfur",
+      "ground_truth_chunks": [
+        "MED-1418"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2430",
+      "question": "Preventing Brain Loss with B Vitamins?",
+      "ground_truth_chunks": [
+        "MED-2663"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1331",
+      "question": "hearing",
+      "ground_truth_chunks": [
+        "MED-4375"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-133",
+      "question": "Starving Tumors of Their Blood Supply",
+      "ground_truth_chunks": [
+        "MED-3549",
+        "MED-3548",
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1590",
+      "question": "medical ethics",
+      "ground_truth_chunks": [
+        "MED-2527"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3116",
+      "question": "Dietary Guidelines: From Dairies to Berries",
+      "ground_truth_chunks": [
+        "MED-5331"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2364",
+      "question": "weight gain",
+      "ground_truth_chunks": [
+        "MED-3866"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-561",
+      "question": "aneurysm",
+      "ground_truth_chunks": [
+        "MED-3169"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2354",
+      "question": "walnut oil",
+      "ground_truth_chunks": [
+        "MED-2150"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-2970",
+      "question": "Preventing Cataracts with Diet",
+      "ground_truth_chunks": [
+        "MED-4382"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3251",
+      "question": "EPIC Study",
+      "ground_truth_chunks": [
+        "MED-4861"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-3001",
+      "question": "EPIC Findings on Lymphoma",
+      "ground_truth_chunks": [
+        "MED-4436"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-1485",
+      "question": "lard",
+      "ground_truth_chunks": [
+        "MED-2644",
+        "MED-4551"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-882",
+      "question": "Chernobyl",
+      "ground_truth_chunks": [
+        "MED-3617"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_PLAIN-531",
+      "question": "alternative medicine",
+      "ground_truth_chunks": [
+        "MED-2527",
+        "MED-2797",
+        "MED-1240",
+        "MED-3751",
+        "MED-3796",
+        "MED-3801",
+        "MED-3866",
+        "MED-3874",
+        "MED-3904",
+        "MED-4370",
+        "MED-4532"
+      ],
+      "split": "test"
+    }
+  ]
+}

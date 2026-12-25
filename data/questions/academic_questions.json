@@ -1,0 +1,1006 @@
+{
+  "dataset": "academic",
+  "total_questions": 130,
+  "questions": [
+    {
+      "id": "q_598",
+      "question": "Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.",
+      "ground_truth_chunks": [
+        "25742130"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_715",
+      "question": "Low expression of miR7a does represses target genes and exerts a biological function in ovaries.",
+      "ground_truth_chunks": [
+        "18421962"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_431",
+      "question": "FoxO3a activation in neuronal death is mediated by reactive oxygen species (ROS).",
+      "ground_truth_chunks": [
+        "28937856"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1121",
+      "question": "Synaptic activity enhances local release of brain derived neurotrophic factor from postsynaptic dendrites.",
+      "ground_truth_chunks": [
+        "4456756"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_51",
+      "question": "ALDH1 expression is associated with better breast cancer outcomes.",
+      "ground_truth_chunks": [
+        "45638119"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_535",
+      "question": "Hypertension is frequently observed in type 1 diabetes patients.",
+      "ground_truth_chunks": [
+        "39368721"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_501",
+      "question": "Headaches are not correlated with cognitive impairment.",
+      "ground_truth_chunks": [
+        "17930286"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_619",
+      "question": "Increased vessel density along with a reduction in fibrosis decreases the efficacy of chemotherapy treatments.",
+      "ground_truth_chunks": [
+        "20888849"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_115",
+      "question": "Anthrax spores can be disposed of easily after they are dispersed.",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_238",
+      "question": "Cells undergoing methionine restriction may activate miRNAs.",
+      "ground_truth_chunks": [
+        "2251426"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_684",
+      "question": "Lack of clpC does not affect sporulation efficiency in Bacillus subtilis cells.",
+      "ground_truth_chunks": [
+        "4942718"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_42",
+      "question": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+      "ground_truth_chunks": [
+        "18174210"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_129",
+      "question": "Articles published in open access format are less likely to be cited than traditional journals.",
+      "ground_truth_chunks": [
+        "27768226"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1379",
+      "question": "Women with a higher birth weight are more likely to develop breast cancer later in life.",
+      "ground_truth_chunks": [
+        "16322674"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1202",
+      "question": "The center of the granuloma in an immune cell induces a pro-inflammatory immune response.",
+      "ground_truth_chunks": [
+        "3475317"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_956",
+      "question": "Pleiotropic coupling of GLP-1R to intracellular effectors promotes distinct profiles of cellular signaling.",
+      "ground_truth_chunks": [
+        "12956194"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_130",
+      "question": "Articles published in open access format are more likely to be cited than traditional journals.",
+      "ground_truth_chunks": [
+        "27768226"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1086",
+      "question": "Sildenafil improves erectile function in men who experience sexual dysfunction as a result of the use of SSRI antidepressants.",
+      "ground_truth_chunks": [
+        "39281140"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_142",
+      "question": "Autologous transplantation of mesenchymal stem cells causes a higher rate of opportunistic infections than induction therapy with anti-interleukin-2 receptor antibodies.",
+      "ground_truth_chunks": [
+        "10582939"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1344",
+      "question": "Up-regulation of the p53 pathway and related molecular events casues cancer resistance and results in a significantly shortened lifespan marked by senescent cells and accelerated organismal aging.",
+      "ground_truth_chunks": [
+        "9559146"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_312",
+      "question": "De novo assembly of sequence data has more specific contigs than unassembled sequence data.",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_1049",
+      "question": "Ribosomopathies have a low degree of cell and tissue specific pathology.",
+      "ground_truth_chunks": [
+        "12486491"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_516",
+      "question": "High levels of CRP reduces the risk of exacerbations in chronic obstructive pulmonary disease (COPD).",
+      "ground_truth_chunks": [
+        "29564505"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_870",
+      "question": "Obesity decreases life quality.",
+      "ground_truth_chunks": [
+        "195689316"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_295",
+      "question": "Crosstalk between dendritic cells (DCs) and innate lymphoid cells (ILCs) is important in the regulation of intestinal homeostasis.",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_171",
+      "question": "Basophils counteract disease development in patients with systemic lupus erythematosus (SLE).",
+      "ground_truth_chunks": [
+        "12670680"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_1278",
+      "question": "The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.",
+      "ground_truth_chunks": [
+        "11335781"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "q_475",
+      "question": "Glycolysis is one of the primary glycometabolic pathways in cells.",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_1395",
+      "question": "p16INK4A accumulation is  linked to an abnormal wound response caused by the microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs).",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_1271",
+      "question": "The severity of cardiac involvement in amyloidosis can be described by the degree of transmurality of late gadolinium enhancement in MRI.",
+      "ground_truth_chunks": [],
+      "split": "dev"
+    },
+    {
+      "id": "q_716",
+      "question": "Low expression of miR7a exerts a biological function in testis.",
+      "ground_truth_chunks": [
+        "18421962"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_53",
+      "question": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+      "ground_truth_chunks": [
+        "45638119"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_644",
+      "question": "Insulin increases risk of severe kidney failure.",
+      "ground_truth_chunks": [
+        "13619127"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_3",
+      "question": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+      "ground_truth_chunks": [
+        "14717500"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1029",
+      "question": "Reduced responsiveness to interleukin-2 in regulatory T cells is associated with greater resistance to autoimmune diseases such as Type 1 Diabetes.",
+      "ground_truth_chunks": [
+        "13923140"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_859",
+      "question": "Normal expression of RUNX1 has tumor-promoting effects.",
+      "ground_truth_chunks": [
+        "1982286"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_179",
+      "question": "Birth-weight is positively associated with breast cancer.",
+      "ground_truth_chunks": [
+        "16322674"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_198",
+      "question": "CCL19 is absent within dLNs.",
+      "ground_truth_chunks": [
+        "2177022"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1241",
+      "question": "The myocardial lineage develops from cardiac progenitors of mesodermal origin.",
+      "ground_truth_chunks": [
+        "4427392"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_327",
+      "question": "Deletion of \u03b1v\u03b28 does not result in a spontaneous inflammatory phenotype.",
+      "ground_truth_chunks": [
+        "17997584"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1363",
+      "question": "Venules have a thinner or absent smooth layer compared to arterioles.",
+      "ground_truth_chunks": [
+        "8290953"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_219",
+      "question": "CX3CR1 on the Th2 cells suppresses airway inflammation.",
+      "ground_truth_chunks": [
+        "21366394"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1216",
+      "question": "The extracellular domain of TMEM27 is cleaved in human beta cells.",
+      "ground_truth_chunks": [
+        "24142891"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_232",
+      "question": "Cataract and trachoma are the primary cause of blindness in Southern Sudan.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_742",
+      "question": "Macrolides have no protective effect against myocardial infarction.",
+      "ground_truth_chunks": [
+        "32159283"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_216",
+      "question": "CX3CR1 on the Th2 cells impairs T cell survival",
+      "ground_truth_chunks": [
+        "21366394"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_831",
+      "question": "NF2 (Merlin) prevents phosphorylation and subsequent cytoplasmic sequestration of YAP in Drosophila.",
+      "ground_truth_chunks": [
+        "1897324"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1290",
+      "question": "There is an inverse relationship between hip fractures and statin use.",
+      "ground_truth_chunks": [
+        "4687948"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_517",
+      "question": "High levels of copeptin decrease risk of diabetes.",
+      "ground_truth_chunks": [
+        "15663829"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_549",
+      "question": "IRG1 has antiviral effects against neurotropic viruses.",
+      "ground_truth_chunks": [
+        "9433958"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1179",
+      "question": "The PRR MDA5 has a central DExD/H RNA helices domain.",
+      "ground_truth_chunks": [
+        "31272411"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_384",
+      "question": "Epidemiological disease burden from noncommunicable diseases is more prevalent in low economic settings.",
+      "ground_truth_chunks": [
+        "13770184"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_268",
+      "question": "Cold exposure increases BAT recruitment.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_805",
+      "question": "Monoclonal antibody targeting of N-cadherin inhibits metastasis.",
+      "ground_truth_chunks": [
+        "22180793"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_502",
+      "question": "Healthcare delivery efficiency in crowded delivery centers is impaired by improving structural, logistical, and interpersonal elements.",
+      "ground_truth_chunks": [
+        "13071728"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1110",
+      "question": "Suboptimal nutrition is not predictive of chronic disease",
+      "ground_truth_chunks": [
+        "13770184"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_143",
+      "question": "Autologous transplantation of mesenchymal stem cells causes fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor antibodies.",
+      "ground_truth_chunks": [
+        "10582939"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_411",
+      "question": "Febrile seizures reduce the threshold for development of epilepsy.",
+      "ground_truth_chunks": [
+        "14924526"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1316",
+      "question": "Transferred UCB T cells acquire a memory-like phenotype in recipients.",
+      "ground_truth_chunks": [
+        "27910499"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_729",
+      "question": "Lymphadenopathy is observed in knockin mouse lacking the SHP-2 MAPK pathway.",
+      "ground_truth_chunks": [
+        "26851674"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_692",
+      "question": "Leuko-increased blood increases infectious complications in red blood cell transfusion.",
+      "ground_truth_chunks": [
+        "24088502"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_237",
+      "question": "Cells lacking clpC have a defect in sporulation efficiency in Bacillus subtilis.",
+      "ground_truth_chunks": [
+        "4942718"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_718",
+      "question": "Low nucleosome occupancy correlates with low methylation levels across species.",
+      "ground_truth_chunks": [
+        "17587795"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_128",
+      "question": "Arterioles have a larger lumen diameter than venules.",
+      "ground_truth_chunks": [
+        "8290953"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1272",
+      "question": "The single flash-evoked ERG b-wave is generated by activity of ON-bipolar cells.",
+      "ground_truth_chunks": [
+        "17081238"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1282",
+      "question": "Therapeutic use of the drug Dapsone to treat pyoderma gangrenous is based on anecdotal evidence.",
+      "ground_truth_chunks": [
+        "23649163"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1270",
+      "question": "The risk of male prisoners harming themselves is ten times that of female prisoners.",
+      "ground_truth_chunks": [
+        "13900610"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_820",
+      "question": "N-terminal cleavage increases success identifying transcription start sites.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_691",
+      "question": "Leukemia associated Rho guanine nucleotide-exchange factor represses RhoA in response to SRC activation.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_294",
+      "question": "Crossover hot spots are not found within gene promoters in Saccharomyces cerevisiae.",
+      "ground_truth_chunks": [
+        "10874408"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_410",
+      "question": "Febrile seizures increase the threshold for development of epilepsy.",
+      "ground_truth_chunks": [
+        "14924526"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_513",
+      "question": "High cardiopulmonary fitness causes increased mortality rate.",
+      "ground_truth_chunks": [
+        "13230773"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1014",
+      "question": "Rapamycin decreases the concentration of triacylglycerols in fruit flies.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1150",
+      "question": "Tetraspanin-3 is a causative factor in the development of acute myelogenous leukemia",
+      "ground_truth_chunks": [
+        "11369420"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1088",
+      "question": "Silencing of Bcl2 is important for the maintenance and progression of tumors.",
+      "ground_truth_chunks": [
+        "37549932"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_728",
+      "question": "Ly6C hi monocytes have a lower inflammatory capacity than Ly6C lo monocytes.",
+      "ground_truth_chunks": [
+        "7521113"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1335",
+      "question": "UCB T cells maintain high TCR diversity after transplantation.",
+      "ground_truth_chunks": [
+        "27910499"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_539",
+      "question": "Hypoglycemia increases the risk of dementia.",
+      "ground_truth_chunks": [
+        "13282296"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1362",
+      "question": "Venules have a larger lumen diameter than arterioles.",
+      "ground_truth_chunks": [
+        "8290953"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_48",
+      "question": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+      "ground_truth_chunks": [
+        "13734012"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1175",
+      "question": "The PPR MDA5 has two N-terminal CARD domains.",
+      "ground_truth_chunks": [
+        "31272411"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1279",
+      "question": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+      "ground_truth_chunks": [
+        "11335781"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_975",
+      "question": "Primary pro-inflammatory cytokines induce secondary pro- and anti-inflammatory mediators.",
+      "ground_truth_chunks": [
+        "5304891"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1191",
+      "question": "The amount of publicly available DNA data doubles every 10 years.",
+      "ground_truth_chunks": [
+        "30655442"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_146",
+      "question": "Autologous transplantation of mesenchymal stem cells has lower rates of rejection than induction therapy with anti-interleukin-2 receptor antibodies.",
+      "ground_truth_chunks": [
+        "10582939"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_437",
+      "question": "Functional consequences of genomic alterations due to Myelodysplastic syndrome (MDS) are poorly understood due to the lack of an animal model.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1140",
+      "question": "Taking 400mg of \u03b1-tocopheryl acetate helps to prevent prostate cancer.",
+      "ground_truth_chunks": [
+        "12009265"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_743",
+      "question": "Macrolides protect against myocardial infarction.",
+      "ground_truth_chunks": [
+        "32159283"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_421",
+      "question": "Flexible molecules experience greater steric hindrance in the tumor microenviroment than rigid molecules.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_693",
+      "question": "Leuko-reduced blood reduces infectious complications in red blood cell transfusion.",
+      "ground_truth_chunks": [
+        "24088502"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1130",
+      "question": "T regulatory cells (tTregs) lacking \u03b1v\u03b28 are more adept at suppressing pathogenic T-cell responses during active inflammation.",
+      "ground_truth_chunks": [
+        "17997584"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_880",
+      "question": "Occupancy of ribosomes by IncRNAs mirror 5 0-UTRs",
+      "ground_truth_chunks": [
+        "8426046"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_727",
+      "question": "Ly6C hi monocytes have a lower inflammatory capacity compared to their Ly6C lo counterparts.",
+      "ground_truth_chunks": [
+        "7521113"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1199",
+      "question": "The benefits of colchicine were achieved with effective widespread use of secondary prevention strategies such as high-dose statins.",
+      "ground_truth_chunks": [
+        "16760369"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1021",
+      "question": "Rapid up-regulation and higher basal expression of interferon-induced genes reduce survival of granule cell neurons that are infected by West Nile virus.",
+      "ground_truth_chunks": [
+        "9433958"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_971",
+      "question": "Primary cervical cancer screening with HPV detection has higher longitudinal sensitivity than conventional cytology to detect cervical intraepithelial neoplasia grade 2.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_569",
+      "question": "In adult tissue, most T cells are memory T cells.",
+      "ground_truth_chunks": [
+        "23460562"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1274",
+      "question": "The tip of the inner tube of the toxic type VI secretion system (T6SS) antibacterial effector in Escherichia coli (E. coli) carries toxic effector proteins.",
+      "ground_truth_chunks": [
+        "12428814"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1385",
+      "question": "cSMAC formation enhances weak ligand signalling.",
+      "ground_truth_chunks": [
+        "306006"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1273",
+      "question": "The sliding activity of kinesin-8 protein Kip3 promotes bipolar spindle assembly.",
+      "ground_truth_chunks": [
+        "11041152"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1332",
+      "question": "Tumor necrosis factor alpha (TNF-\u03b1) and interleukin-1 (IL-1) are pro-inflammatory cytokines that inhibit IL-6 and IL-10.",
+      "ground_truth_chunks": [
+        "5304891"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_141",
+      "question": "Auditory entrainment is strengthened when people see congruent visual and auditory information.",
+      "ground_truth_chunks": [
+        "6955746"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_830",
+      "question": "NF2 (Merlin) causes phosphorylation and subsequent cytoplasmic sequestration of YAP in Drosophila by activating LATS1/2 kinases.",
+      "ground_truth_chunks": [
+        "1897324"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_623",
+      "question": "Individuals with low serum vitamin D concentrations have increased risk of multiple sclerosis.",
+      "ground_truth_chunks": [
+        "17000834"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_100",
+      "question": "All hematopoietic stem cells segregate their chromosomes randomly.",
+      "ground_truth_chunks": [
+        "4381486"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1200",
+      "question": "The binding orientation of the ML-SA1 activator at hTRPML2 is different from the binding orientation of the ML-SA1 activator at hTRPML1.",
+      "ground_truth_chunks": [
+        "3441524"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_127",
+      "question": "Arginine 90 in p150n is important for interaction with EB1.",
+      "ground_truth_chunks": [
+        "21598000"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1020",
+      "question": "Rapid up-regulation and higher basal expression of interferon-induced genes increase survival of granule cell neurons that are infected by West Nile virus.",
+      "ground_truth_chunks": [
+        "9433958"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_641",
+      "question": "Insomnia can be effectively treated with cognitive behavioral therapy.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1187",
+      "question": "The YAP1 and TEAD complex tanslocates into the nucleus where it interacts with transcription factors and DNA-binding proteins that modulate target gene transcription.",
+      "ground_truth_chunks": [
+        "52873726"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_613",
+      "question": "Increased microtubule acetylation repairs LRRK2 Roc-COR domain mutation induced locomotor deficits.",
+      "ground_truth_chunks": [
+        "9638032"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_217",
+      "question": "CX3CR1 on the Th2 cells promotes T cell survival",
+      "ground_truth_chunks": [
+        "21366394"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1100",
+      "question": "Statins increase blood cholesterol.",
+      "ground_truth_chunks": [
+        "7662206"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1180",
+      "question": "The PRR MDA5 is a sensor of RNA virus infection.",
+      "ground_truth_chunks": [
+        "31272411"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_985",
+      "question": "Pseudogene PTENP1 regulates the expression of PTEN by functioning as an miRNA decoy.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_879",
+      "question": "Occupancy of ribosomes by IncRNAs do not make functional peptides.",
+      "ground_truth_chunks": [
+        "8426046"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_744",
+      "question": "Macropinocytosis contributes to a cell's supply of amino acids via the intracellular uptake of protein.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_1204",
+      "question": "The combination of H3K4me3 and H3K79me2 is found in quiescent hair follicle stem cells.",
+      "ground_truth_chunks": [
+        "31141365"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1336",
+      "question": "UCB T cells reduce TCR diversity after transplantation.",
+      "ground_truth_chunks": [
+        "27910499"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_399",
+      "question": "Exposure to fine particulate air pollution is relate to anxiety prevalence.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_960",
+      "question": "Polymeal nutrition reduces cardiovascular mortality.",
+      "ground_truth_chunks": [
+        "8780599"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_5",
+      "question": "1/2000 in UK have abnormal PrP positivity.",
+      "ground_truth_chunks": [
+        "13734012"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_1099",
+      "question": "Statins decrease blood cholesterol.",
+      "ground_truth_chunks": [
+        "7662206"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_552",
+      "question": "IgA plasma cells that are specific for transglutaminase 2 accumulate in the duodenal mucosa on commencement of a gluten-free diet.",
+      "ground_truth_chunks": [
+        "1471041"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_887",
+      "question": "Only a minority of cells survive development after differentiation into stress-resistant spores.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    },
+    {
+      "id": "q_957",
+      "question": "Podocytes are motile and migrate in the presence of injury.",
+      "ground_truth_chunks": [
+        "123859"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_521",
+      "question": "High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI).",
+      "ground_truth_chunks": [
+        "34873974"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_967",
+      "question": "Pretreatment with the Arp2/3 inhibitor CK-666 affects lamelliopodia formation.",
+      "ground_truth_chunks": [
+        "2119889"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_218",
+      "question": "CX3CR1 on the Th2 cells promotes airway inflammation.",
+      "ground_truth_chunks": [
+        "21366394"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "q_354",
+      "question": "Downregulation and mislocalization of Scribble prevents cell transformation and mammary tumorigenesis.",
+      "ground_truth_chunks": [],
+      "split": "test"
+    }
+  ]
+}

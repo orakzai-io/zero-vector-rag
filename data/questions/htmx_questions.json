@@ -1,0 +1,916 @@
+{
+  "dataset": "htmx",
+  "total_questions": 130,
+  "questions": [
+    {
+      "id": "q_htmx_1",
+      "question": "How do I make an AJAX GET request when a button is clicked?",
+      "ground_truth_chunks": ["htmx_5", "htmx_66"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_2",
+      "question": "What attribute triggers an HTTP POST request in HTMX?",
+      "ground_truth_chunks": ["htmx_1", "htmx_5", "htmx_66"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_3",
+      "question": "Which HTMX attribute sends an HTTP PUT request?",
+      "ground_truth_chunks": ["htmx_5", "htmx_68"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_4",
+      "question": "Which HTMX attribute sends an HTTP PATCH request?",
+      "ground_truth_chunks": ["htmx_5", "htmx_68"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_5",
+      "question": "How can I trigger an HTTP DELETE request from a button click?",
+      "ground_truth_chunks": ["htmx_5", "htmx_23", "htmx_67"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_6",
+      "question": "Can I use the data- prefix with HTMX attributes?",
+      "ground_truth_chunks": ["htmx_2"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_7",
+      "question": "How do I install HTMX via a CDN script tag?",
+      "ground_truth_chunks": ["htmx_3"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_8",
+      "question": "How do I install HTMX with npm and configure it in Webpack?",
+      "ground_truth_chunks": ["htmx_4"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_9",
+      "question": "What is the hx-trigger modifier 'once' used for?",
+      "ground_truth_chunks": ["htmx_6"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_10",
+      "question": "What is the difference between delay: and throttle: trigger modifiers?",
+      "ground_truth_chunks": ["htmx_6"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_11",
+      "question": "How do trigger filters like click[ctrlKey] work in hx-trigger?",
+      "ground_truth_chunks": ["htmx_7"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_12",
+      "question": "What do the special trigger events load, revealed, and intersect do?",
+      "ground_truth_chunks": ["htmx_8"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_13",
+      "question": "Which HTTP status code stops an HTMX every polling loop?",
+      "ground_truth_chunks": ["htmx_8"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_14",
+      "question": "What is load polling in HTMX?",
+      "ground_truth_chunks": ["htmx_9"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_15",
+      "question": "How do the htmx-indicator and htmx-request CSS classes work together?",
+      "ground_truth_chunks": ["htmx_9", "htmx_10", "htmx_68"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_16",
+      "question": "How do I specify a separate loading indicator element with hx-indicator?",
+      "ground_truth_chunks": ["htmx_10", "htmx_11", "htmx_67"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_17",
+      "question": "How do I disable a button during a request using hx-disabled-elt?",
+      "ground_truth_chunks": ["htmx_11", "htmx_67"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_18",
+      "question": "How does hx-target work with extended CSS selectors like closest, next, previous, and find?",
+      "ground_truth_chunks": ["htmx_11", "htmx_12"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_19",
+      "question": "What is the default swap strategy if hx-swap is not specified?",
+      "ground_truth_chunks": ["htmx_12", "htmx_13", "htmx_62"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_20",
+      "question": "What is the difference between innerHTML, outerHTML, beforebegin, and beforeend in hx-swap?",
+      "ground_truth_chunks": ["htmx_13"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_21",
+      "question": "Which hx-swap value deletes the target element regardless of the server response?",
+      "ground_truth_chunks": ["htmx_13"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_22",
+      "question": "What morph swap extensions are supported in HTMX?",
+      "ground_truth_chunks": ["htmx_13", "htmx_14"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_23",
+      "question": "How do I enable the View Transitions API with globalViewTransitions or transition:true?",
+      "ground_truth_chunks": ["htmx_14", "htmx_15"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_24",
+      "question": "What does the ignoreTitle:true modifier on hx-swap do?",
+      "ground_truth_chunks": ["htmx_15"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_25",
+      "question": "How do hx-sync and the htmx:abort event cancel or coordinate in-flight requests?",
+      "ground_truth_chunks": ["htmx_16", "htmx_17"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_26",
+      "question": "How do hx-swap-oob and template tags handle out-of-band updates in HTML tables?",
+      "ground_truth_chunks": ["htmx_19", "htmx_20"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_27",
+      "question": "How does the hx-partial tag work for multi-target server responses?",
+      "ground_truth_chunks": ["htmx_20", "htmx_66"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_28",
+      "question": "What is the difference between hx-select and hx-select-oob?",
+      "ground_truth_chunks": ["htmx_20", "htmx_21", "htmx_66"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_29",
+      "question": "How do I keep an element unchanged across swaps using hx-preserve?",
+      "ground_truth_chunks": ["htmx_21", "htmx_68"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_30",
+      "question": "How do hx-include and hx-params control which form parameters are sent?",
+      "ground_truth_chunks": ["htmx_21", "htmx_22", "htmx_67"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_31",
+      "question": "How does HTMX handle file uploads with hx-encoding multipart/form-data and htmx:xhr:progress?",
+      "ground_truth_chunks": ["htmx_22"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_32",
+      "question": "What is the difference between hx-vals and hx-vars?",
+      "ground_truth_chunks": ["htmx_22", "htmx_68"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_33",
+      "question": "How do hx-confirm and the htmx:confirm event show confirmation dialogs?",
+      "ground_truth_chunks": ["htmx_22", "htmx_23"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_34",
+      "question": "How does hx-disinherit or hx-confirm='unset' stop attribute inheritance?",
+      "ground_truth_chunks": ["htmx_24", "htmx_25", "htmx_67"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_35",
+      "question": "How does hx-boost convert regular anchor tags and forms into AJAX requests?",
+      "ground_truth_chunks": ["htmx_25", "htmx_26"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_36",
+      "question": "How does hx-push-url interact with the browser history stack?",
+      "ground_truth_chunks": ["htmx_28", "htmx_66"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_37",
+      "question": "What does hx-history='false' do and why is hx-history-elt used?",
+      "ground_truth_chunks": ["htmx_29", "htmx_30", "htmx_31"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_38",
+      "question": "How does htmx:beforeHistorySave clean up 3rd party library DOM mutations?",
+      "ground_truth_chunks": ["htmx_30", "htmx_31"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_39",
+      "question": "How does HTMX handle HTTP 204, 404, and 422 status codes in htmx.config.responseHandling?",
+      "ground_truth_chunks": ["htmx_32", "htmx_33", "htmx_34"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_40",
+      "question": "What request headers does HTMX send, such as HX-Request, HX-Target, and HX-Trigger?",
+      "ground_truth_chunks": ["htmx_35", "htmx_69"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_41",
+      "question": "Which response headers perform client-side redirects or page refreshes (HX-Redirect, HX-Location, HX-Refresh)?",
+      "ground_truth_chunks": ["htmx_35", "htmx_36", "htmx_69"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_42",
+      "question": "What does the HX-Retarget response header do?",
+      "ground_truth_chunks": ["htmx_36", "htmx_69"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_43",
+      "question": "Why are HTMX response headers ignored on HTTP 302 redirects?",
+      "ground_truth_chunks": ["htmx_37"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_44",
+      "question": "What CSS classes are applied during the swap and settle lifecycle (htmx-swapping, htmx-added, htmx-settling)?",
+      "ground_truth_chunks": ["htmx_37", "htmx_38", "htmx_68"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_45",
+      "question": "Which validation events does HTMX fire (htmx:validation:validate, failed, halted) and what does hx-validate do?",
+      "ground_truth_chunks": ["htmx_38", "htmx_39"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_46",
+      "question": "How do I enable the response-targets extension with hx-ext?",
+      "ground_truth_chunks": ["htmx_40", "htmx_42"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_47",
+      "question": "Why does idiomorph have a different installation name from other HTMX extensions?",
+      "ground_truth_chunks": ["htmx_41", "htmx_42"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_48",
+      "question": "How do htmx:configRequest and htmx:beforeSwap let JavaScript modify requests and swaps?",
+      "ground_truth_chunks": ["htmx_43", "htmx_44", "htmx_45"],
+      "type": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_49",
+      "question": "Why does HTMX dispatch events in both camelCase and kebab-case?",
+      "ground_truth_chunks": ["htmx_45", "htmx_52"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_50",
+      "question": "How do htmx.logAll() and monitorEvents() help debug HTMX applications?",
+      "ground_truth_chunks": ["htmx_46"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_51",
+      "question": "How do hx-on* attributes handle inline events like hx-on:htmx:config-request?",
+      "ground_truth_chunks": ["htmx_50", "htmx_51"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_52",
+      "question": "When should I call htmx.onLoad() vs htmx.process() with 3rd party JavaScript libraries?",
+      "ground_truth_chunks": ["htmx_53", "htmx_54", "htmx_55"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_53",
+      "question": "Why should a server return Vary: HX-Request or enable getCacheBusterParam when caching?",
+      "ground_truth_chunks": ["htmx_55", "htmx_56"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_54",
+      "question": "How does hx-disable protect against XSS in user-generated content?",
+      "ground_truth_chunks": ["htmx_58", "htmx_59"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_55",
+      "question": "What security settings exist in htmx.config (selfRequestsOnly, allowScriptTags, allowEval)?",
+      "ground_truth_chunks": ["htmx_59", "htmx_63", "htmx_64"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_56",
+      "question": "How does htmx:validateUrl restrict cross-origin requests?",
+      "ground_truth_chunks": ["htmx_60"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_57",
+      "question": "How can hx-headers be used on html or body tags to send a CSRF token?",
+      "ground_truth_chunks": ["htmx_61", "htmx_62"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_58",
+      "question": "What are the default values of htmx.config.defaultSettleDelay and htmx.config.timeout?",
+      "ground_truth_chunks": ["htmx_62", "htmx_63", "htmx_74", "htmx_76"],
+      "type": "exact",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_59",
+      "question": "How can I make a regular div or button send a background HTTP request without writing JavaScript?",
+      "ground_truth_chunks": ["htmx_1", "htmx_2", "htmx_5"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_60",
+      "question": "Does my backend API need to return JSON or markup when working with HTMX?",
+      "ground_truth_chunks": ["htmx_2", "htmx_31"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_61",
+      "question": "Can I use HTMX in a plain HTML file without setting up a bundler or package manager?",
+      "ground_truth_chunks": ["htmx_3", "htmx_4"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_62",
+      "question": "How do I make a search box wait 500 milliseconds after the user stops typing before hitting the server?",
+      "ground_truth_chunks": ["htmx_6", "htmx_7"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_63",
+      "question": "How do I run a background call only the very first time a mouse pointer enters an element?",
+      "ground_truth_chunks": ["htmx_6"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_64",
+      "question": "How can I listen for a keyboard shortcut or event happening on a different element on the page?",
+      "ground_truth_chunks": ["htmx_6"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_65",
+      "question": "How do I lazy-load content only when the user scrolls down to an element on the screen?",
+      "ground_truth_chunks": ["htmx_8"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_66",
+      "question": "How do I automatically refresh a widget every two seconds and tell the browser from the server when to stop?",
+      "ground_truth_chunks": ["htmx_8", "htmx_9"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_67",
+      "question": "How do I display a loading spinner image while waiting for the server to respond?",
+      "ground_truth_chunks": ["htmx_9", "htmx_10", "htmx_11"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_68",
+      "question": "How do I stop a user from double-clicking a submit button while a request is still running?",
+      "ground_truth_chunks": ["htmx_11"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_69",
+      "question": "How do I place the server's response inside a different container instead of the button that was clicked?",
+      "ground_truth_chunks": ["htmx_11", "htmx_12"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_70",
+      "question": "How do I update the parent table row of a clicked button without giving every row a unique ID?",
+      "ground_truth_chunks": ["htmx_12"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_71",
+      "question": "How do I add a new item to the end of a list rather than overwriting what is already inside it?",
+      "ground_truth_chunks": ["htmx_13"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_72",
+      "question": "How can I keep input focus and video playback intact when updating a DOM container?",
+      "ground_truth_chunks": ["htmx_13", "htmx_21"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_73",
+      "question": "How do I animate page state updates smoothly using the browser's built-in View Transitions API?",
+      "ground_truth_chunks": ["htmx_14", "htmx_15"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_74",
+      "question": "How do I stop a new response from overwriting the browser tab's page title?",
+      "ground_truth_chunks": ["htmx_15", "htmx_64"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_75",
+      "question": "How do I avoid race conditions where typing fires a validation call after the form was already submitted?",
+      "ground_truth_chunks": ["htmx_16", "htmx_17"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_76",
+      "question": "How can I smoothly animate color or size changes on updated content using only CSS?",
+      "ground_truth_chunks": ["htmx_17", "htmx_18", "htmx_19"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_77",
+      "question": "How do I update a shopping cart badge in the header at the same time as updating the main page body?",
+      "ground_truth_chunks": ["htmx_19", "htmx_20"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_78",
+      "question": "My server returns a full page, how can I extract just one specific section from that HTML to display?",
+      "ground_truth_chunks": ["htmx_20", "htmx_21"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_79",
+      "question": "How do I attach extra data or values from another input field when a button sends a request?",
+      "ground_truth_chunks": ["htmx_21", "htmx_22"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_80",
+      "question": "How can I display an upload progress bar when a user sends a file?",
+      "ground_truth_chunks": ["htmx_22"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_81",
+      "question": "How do I pop up a custom SweetAlert dialog to ask the user 'Are you sure?' before deleting an item?",
+      "ground_truth_chunks": ["htmx_23", "htmx_24"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_82",
+      "question": "How do I apply the same setting to ten buttons without repeating the attribute on every single button?",
+      "ground_truth_chunks": ["htmx_24", "htmx_25"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_83",
+      "question": "How can I make normal links and forms use AJAX while still working if JavaScript is turned off?",
+      "ground_truth_chunks": ["htmx_25", "htmx_26", "htmx_27"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_84",
+      "question": "How can my backend server tell whether an incoming request came from HTMX or a regular page load?",
+      "ground_truth_chunks": ["htmx_27", "htmx_35", "htmx_69"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_85",
+      "question": "How do I update the browser address bar and make the Back button work after swapping page content?",
+      "ground_truth_chunks": ["htmx_28", "htmx_29"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_86",
+      "question": "Why must a pushed URL return a complete full HTML page if the user pastes the link in a new tab?",
+      "ground_truth_chunks": ["htmx_29"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_87",
+      "question": "How do I stop sensitive banking or medical pages from being cached in localStorage for browser history?",
+      "ground_truth_chunks": ["htmx_31", "htmx_59"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_88",
+      "question": "What should my server return if an action succeeded and I do not want any HTML swapped on the page?",
+      "ground_truth_chunks": ["htmx_32"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_89",
+      "question": "Why does HTMX ignore the body of a 422 validation error response by default, and how do I allow it?",
+      "ground_truth_chunks": ["htmx_34", "htmx_44"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_90",
+      "question": "Why do I no longer need the Post/Redirect/Get pattern after submitting a form with HTMX?",
+      "ground_truth_chunks": ["htmx_36", "htmx_37"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_91",
+      "question": "How do I force the browser to highlight invalid form fields and show native HTML5 validation bubbles?",
+      "ground_truth_chunks": ["htmx_38", "htmx_39", "htmx_65"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_92",
+      "question": "How can I route error responses like 404 into a dedicated alert box without writing JavaScript?",
+      "ground_truth_chunks": ["htmx_42", "htmx_44"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_93",
+      "question": "How do I attach an authentication token header automatically to every outgoing background request?",
+      "ground_truth_chunks": ["htmx_43", "htmx_44"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_94",
+      "question": "How do I set up mock server responses inside a JSFiddle demo without a real backend?",
+      "ground_truth_chunks": ["htmx_47", "htmx_48"],
+      "type": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_95",
+      "question": "Which lightweight JavaScript libraries pair well with HTMX for client-side interactivity?",
+      "ground_truth_chunks": ["htmx_49", "htmx_50"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_96",
+      "question": "Why can inline HTML attributes not catch camelCase custom JavaScript event names?",
+      "ground_truth_chunks": ["htmx_52"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_97",
+      "question": "I fetched HTML manually with fetch() and inserted it into the DOM — why are HTMX attributes not working?",
+      "ground_truth_chunks": ["htmx_54"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_98",
+      "question": "Why can browser caching accidentally serve a partial HTML fragment when a user hits Refresh?",
+      "ground_truth_chunks": ["htmx_55", "htmx_56"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_99",
+      "question": "What should I sanitize if I have to render untrusted third-party HTML on a page using HTMX?",
+      "ground_truth_chunks": ["htmx_57", "htmx_58"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_100",
+      "question": "How do I lock down HTMX so it cannot execute eval() or run inline script tags from server responses?",
+      "ground_truth_chunks": ["htmx_59", "htmx_62", "htmx_63"],
+      "type": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_101",
+      "question": "How does HTMX support WebSockets and Server-Sent Events, and what config options control reconnection?",
+      "ground_truth_chunks": ["htmx_28", "htmx_40", "htmx_63"],
+      "type": "multi_chunk",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_102",
+      "question": "What steps happen in order from when an HTMX element is triggered until the DOM settles?",
+      "ground_truth_chunks": ["htmx_37", "htmx_38"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_103",
+      "question": "How do htmx:beforeRequest, htmx:afterRequest, htmx:beforeSwap, and htmx:afterSettle differ?",
+      "ground_truth_chunks": ["htmx_70"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_104",
+      "question": "Which JavaScript helper methods exist on the global htmx object for finding elements and triggering requests?",
+      "ground_truth_chunks": ["htmx_73", "htmx_74"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_105",
+      "question": "How do I configure historyCacheSize and refreshOnHistoryMiss and what are their defaults?",
+      "ground_truth_chunks": ["htmx_29", "htmx_62", "htmx_74"],
+      "type": "multi_chunk",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_106",
+      "question": "What happens to HX-Request and cache behavior when historyRestoreAsHxRequest is enabled vs disabled?",
+      "ground_truth_chunks": ["htmx_29", "htmx_56", "htmx_65"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_107",
+      "question": "How do htmx.config.methodsThatUseUrlParams and htmx.config.withCredentials affect outgoing requests?",
+      "ground_truth_chunks": ["htmx_63", "htmx_64", "htmx_75", "htmx_76"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_108",
+      "question": "How can you make a live search input degrade gracefully for users who have JavaScript disabled?",
+      "ground_truth_chunks": ["htmx_26", "htmx_27"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_109",
+      "question": "How do hx-inherit and htmx.config.disableInheritance work together for opt-in inheritance?",
+      "ground_truth_chunks": ["htmx_25", "htmx_64", "htmx_67", "htmx_75"],
+      "type": "multi_chunk",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_110",
+      "question": "How do the response headers HX-Trigger, HX-Trigger-After-Settle, and HX-Trigger-After-Swap differ?",
+      "ground_truth_chunks": ["htmx_36", "htmx_70"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_111",
+      "question": "What events fire when an out-of-band swap or hx-partial target selector matches no element in the DOM?",
+      "ground_truth_chunks": ["htmx_71", "htmx_72"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_112",
+      "question": "How do you configure Content-Security-Policy alongside selfRequestsOnly and inlineScriptNonce?",
+      "ground_truth_chunks": ["htmx_60", "htmx_61", "htmx_63"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_113",
+      "question": "How do scroll and show swap modifiers work with htmx.config.scrollBehavior and defaultFocusScroll?",
+      "ground_truth_chunks": ["htmx_15", "htmx_63", "htmx_64", "htmx_76"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_114",
+      "question": "How do hx-boost and CSRF tokens placed on html or body elements interact?",
+      "ground_truth_chunks": ["htmx_61", "htmx_62"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_115",
+      "question": "How do htmx.config.responseHandling and the response-targets extension offer two ways to handle 4xx/5xx errors?",
+      "ground_truth_chunks": ["htmx_33", "htmx_34", "htmx_35", "htmx_42"],
+      "type": "multi_chunk",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_116",
+      "question": "How do I configure Redux reducer middleware in HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_117",
+      "question": "How do I use the React useEffect hook inside HTMX elements?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_118",
+      "question": "What is the Vue 3 Composition API equivalent in HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_119",
+      "question": "How do I set up Apollo GraphQL client caching with HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_120",
+      "question": "How do I install Angular CLI dependencies for HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_121",
+      "question": "How do I compile TypeScript JSX files inside an HTMX template?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_122",
+      "question": "How do I write a Pinia store for global state in HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_123",
+      "question": "What is the Docker swarm overlay network command for HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_124",
+      "question": "How do I train a PyTorch CNN model using HTMX tags?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_125",
+      "question": "How do I configure Kubernetes ingress routing for HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_126",
+      "question": "How do I configure MongoDB replica sets using HTMX attributes?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_127",
+      "question": "What is the TensorFlow optimizer learning rate parameter in HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_128",
+      "question": "How do I set up the Tailwind CSS JIT compiler inside the HTMX runtime?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "dev"
+    },
+    {
+      "id": "q_htmx_129",
+      "question": "What is the AWS Lambda execution timeout configuration in HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    },
+    {
+      "id": "q_htmx_130",
+      "question": "How do I manage Redis in-memory cache eviction policies in HTMX?",
+      "ground_truth_chunks": [],
+      "type": "out_of_scope",
+      "split": "test"
+    }
+  ]
+}

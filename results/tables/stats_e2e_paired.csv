@@ -1,0 +1,13 @@
+Dataset,Comparison,Paired N,BM25 Acc,Other Acc,Diff (pp),95% CI (pp),Wins (BM25/Other),McNemar p
+HTMX,bm25 vs vector,100,84.0%,80.0%,+4.0,"[-4.0, +12.0]",10/6,0.4545
+HTMX,bm25 vs vector_BAAI_bge-small-en-v1_5,100,84.0%,77.0%,+7.0,"[-1.0, +15.0]",12/5,0.1435
+HTMX,bm25 vs full_context,100,84.0%,90.0%,-6.0,"[-14.0, +2.0]",6/12,0.2379
+ACADEMIC,bm25 vs vector,100,74.0%,78.0%,-4.0,"[-9.0, +1.0]",2/6,0.2891
+ACADEMIC,bm25 vs vector_BAAI_bge-small-en-v1_5,100,74.0%,74.0%,+0.0,"[-6.0, +7.0]",6/6,1.0000
+ACADEMIC,bm25 vs full_context,100,74.0%,80.0%,-6.0,"[-12.0, +0.0]",2/8,0.1094
+SERVICE_FAQ,bm25 vs vector,100,65.0%,66.0%,-1.0,"[-8.0, +6.0]",6/7,1.0000
+SERVICE_FAQ,bm25 vs vector_BAAI_bge-small-en-v1_5,100,65.0%,71.0%,-6.0,"[-14.0, +2.0]",5/11,0.2101
+SERVICE_FAQ,bm25 vs full_context,100,65.0%,68.0%,-3.0,"[-10.0, +3.0]",4/7,0.5488
+BUSINESS_FAQ,bm25 vs vector,100,70.0%,66.0%,+4.0,"[-4.0, +12.0]",11/7,0.4807
+BUSINESS_FAQ,bm25 vs vector_BAAI_bge-small-en-v1_5,100,70.0%,69.0%,+1.0,"[-5.0, +7.0]",5/4,1.0000
+BUSINESS_FAQ,bm25 vs full_context,100,70.0%,76.0%,-6.0,"[-14.0, +1.0]",5/11,0.2101

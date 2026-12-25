@@ -1,0 +1,30 @@
+{
+  "academic": {
+    "k1": 1.2,
+    "b": 0.9,
+    "use_stemming": false,
+    "dev_recall_at_3": 0.8333,
+    "dev_mrr": 0.8125
+  },
+  "service_faq": {
+    "k1": 2.0,
+    "b": 0.3,
+    "use_stemming": true,
+    "dev_recall_at_3": 0.5172,
+    "dev_mrr": 0.4138
+  },
+  "business_faq": {
+    "k1": 1.6,
+    "b": 0.9,
+    "use_stemming": true,
+    "dev_recall_at_3": 0.9412,
+    "dev_mrr": 0.7549
+  },
+  "htmx": {
+    "k1": 1.2,
+    "b": 0.5,
+    "use_stemming": true,
+    "dev_recall_at_3": 0.9615,
+    "dev_mrr": 0.8718
+  }
+}

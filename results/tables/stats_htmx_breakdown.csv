@@ -1,0 +1,13 @@
+Question Type,System,N,Recall@3 (%),Med Latency (ms)
+exact,BM25 (Client),45,97.8,0.62
+exact,Dense Vector (BGE-small),45,88.9,24.05
+exact,Dense Vector (MiniLM),45,88.9,9.58
+exact,TF-IDF (Ablation),45,75.6,0.28
+paraphrase,BM25 (Client),32,81.2,0.42
+paraphrase,Dense Vector (BGE-small),32,78.1,28.32
+paraphrase,Dense Vector (MiniLM),32,84.4,8.61
+paraphrase,TF-IDF (Ablation),32,68.8,0.36
+multi_chunk,BM25 (Client),12,91.7,0.46
+multi_chunk,Dense Vector (BGE-small),12,83.3,25.92
+multi_chunk,Dense Vector (MiniLM),12,91.7,9.62
+multi_chunk,TF-IDF (Ablation),12,66.7,0.28
